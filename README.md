@@ -1,4 +1,4 @@
-# Painel Interativo — Relatório Setorial PLOA 2027 (MIDR)
+# Painel Interativo de Dados Orçamentários do MIDR — Relatório Setorial PLOA 2027
 
 Consolidação, auditoria e visualização interativa dos dados do **Relatório Setorial da Área Temática IV (PLN 24/2026 — PLOA 2027)** referentes ao **Ministério da Integração e do Desenvolvimento Regional (MIDR)**.
 
