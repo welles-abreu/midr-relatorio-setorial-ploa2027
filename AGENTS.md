@@ -1,4 +1,4 @@
-# AGENTS.md — Arquitetura Multiagente, Governança e Transparência
+# AGENTS.md — Arquitetura Multiagente, Governança e Transparência (Dados Orçamentários do MIDR · PLOA 2027)
 
 Documentação técnica e de governança do projeto **Relatório Setorial PLOA 2027 (PLN 24/2026) — Ministério da Integração e do Desenvolvimento Regional (MIDR)**.
 
