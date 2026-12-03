@@ -278,6 +278,70 @@
     .insight-card.warn { border-left: 4px solid var(--red); }
     .insight-card.info { border-left: 4px solid var(--blue); }
 
+    /* Prompt Replication Box */
+    .prompt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .prompt-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 78ch;
+    }
+
+    .copy-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.55rem 1rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover { background: var(--blue); }
+    .copy-btn.copied { background: var(--green); }
+
+    .prompt-pre {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      border: 1px solid #1E293B;
+    }
+
+    .prompt-tip {
+      margin-top: 0.75rem;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
     @media (max-width: 1024px) {
       .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -498,6 +562,68 @@
         </p>
       </div>
     </div>
+
+    <h2 class="section-title">5. Prompt Mestre para Replicar Este Trabalho</h2>
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <p class="prompt-desc">
+          Quer reproduzir este mesmo fluxo em um novo exercício (ex.: PLOA 2028) ou para outro órgão/ministério? Anexe o <strong>PDF do Relatório Setorial</strong>, a <strong>planilha consolidada (se já existir)</strong> e os <strong>prints de referência do BI</strong>, e utilize o prompt abaixo:
+        </p>
+        <button type="button" class="copy-btn" id="copyPromptBtn" onclick="copyPrompt()">
+          📋 Copiar Prompt
+        </button>
+      </div>
+      <pre class="prompt-pre" id="replicationPrompt">Atue em modo multiagente para consolidar, auditar, visualizar e documentar os dados do Relatório Setorial de [ÓRGÃO / MINISTÉRIO, ex.: MIDR] no [PLOA / LOA ANO].
+
+Entradas anexas:
+1. PDF oficial do Relatório Setorial (páginas [XX a YY]).
+2. Planilha Excel/CSV de referência (se houver) e prints das telas modelo de Power BI.
+
+Execute o fluxo completo em 4 etapas:
+
+Etapa 1 — Consolidação &amp; Auditoria de Dados
+- Extraia todas as tabelas das páginas [XX a YY] do PDF em uma única planilha Excel (.xlsx) com dados contínuos, cabeçalho único, formatação monetária, fórmulas dinâmicas de totalização e autofiltro.
+- Reconcilie os valores consolidados com o PDF original e com os prints do Power BI, apontando explicitamente eventuais diferenças de escopo (ex.: UOs não incluídas no recorte do BI) ou divergências de centavos/reais.
+
+Etapa 2 — Painel HTML Interativo (Arquitetura Multiagente)
+- Use subagentes especializados:
+  * Analista de Dados: tipar o JSON/dataset, calcular agregações por RP, Tipo, Unidade Orçamentária e verificar regras constitucionais/legais (ex.: [TEMA_ESPECÍFICO, ex.: Irrigação SF=607 e mínimos regionais do ADCT Art. 42]).
+  * Arquiteto UX/UI: criar um painel HTML responsivo com tema institucional claro, números tabulares e menu superior para duas telas: (1) Visão Consolidada (KPIs, filtros rápidos, busca com destaque, gráficos e matriz hierárquica expansível) e (2) Visão Temática ([TEMA_ESPECÍFICO]).
+  * Documentador &amp; QA Visual: validar o painel em navegador real (zero erros de console, filtros, gráficos e matriz) e gerar AGENTS.md + infografico.html explicando todo o processo e o papel de cada agente.
+
+Etapa 3 — Vídeo Tutorial Narrado para Leigos
+- Crie um tutorial interativo em formato de vídeo (tutorial.html) com narração em áudio em português (PT-BR), legendas sincronizadas, destaques visuais sobre o painel ao vivo e controles de capítulo/velocidade, explicando as duas telas do painel e o infográfico.
+- Adicione o link do vídeo tutorial no menu superior do painel principal (index.html) ao lado do link do infográfico.
+
+Etapa 4 — Publicação Transparente
+- Publique todos os arquivos (index.html, infografico.html, tutorial.html, áudios, AGENTS.md e README.md) em um repositório público no GitHub ([USUARIO/REPOSITORIO]) e ative o GitHub Pages, retornando os links públicos ao final.</pre>
+      <p class="prompt-tip">
+        💡 <strong>Dica:</strong> Substitua apenas os trechos entre colchetes <code>[...]</code> caso queira adaptar o fluxo para outro ministério, ano orçamentário ou recorte temático.
+      </p>
+    </div>
   </main>
+
+  <script>
+    async function copyPrompt() {
+      const text = document.getElementById('replicationPrompt').textContent;
+      const btn = document.getElementById('copyPromptBtn');
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '✓ Prompt copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = '📋 Copiar Prompt';
+          btn.classList.remove('copied');
+        }, 2500);
+      } catch (e) {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById('replicationPrompt'));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = 'Texto selecionado (Ctrl+C)';
+      }
+    }
+  </script>
 </body>
 </html>
