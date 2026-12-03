@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vídeo Tutorial — Como Usar o Painel PLOA 2027 (MIDR)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-light: #FFFFFF;
+      --navy: #0B3C6D;
+      --blue: #2563EB;
+      --teal: #06B6D4;
+      --green: #16A34A;
+      --amber: #F59E0B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: #0B1120;
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .title-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .badge-vid {
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.48rem 0.9rem;
+      border-radius: 6px;
+      transition: all 140ms ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .player-wrap {
+      max-width: 1220px;
+      width: 100%;
+      margin: 1.25rem auto 2rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 1.1rem;
+    }
+
+    /* 16:9 Stage */
+    .stage-container {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #F4F6F9;
+      overflow: hidden;
+    }
+
+    .stage iframe {
+      width: 1280px;
+      height: 720px;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
+    /* Animated Spotlight & Callout Overlay */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--sx, 50%) var(--sy, 50%), rgba(15,23,42,0) 110px, rgba(15,23,42,0.52) 260px);
+      transition: all 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spotlight-ring {
+      position: absolute;
+      left: var(--sx, 50%);
+      top: var(--sy, 50%);
+      width: 140px;
+      height: 74px;
+      transform: translate(-50%, -50%);
+      border: 3px solid #38BDF8;
+      border-radius: 12px;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25), 0 0 24px rgba(56, 189, 248, 0.6);
+      transition: all 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .callout {
+      position: absolute;
+      left: var(--cx, 50%);
+      top: var(--cy, 22%);
+      transform: translate(-50%, 0);
+      background: rgba(15, 23, 42, 0.94);
+      color: #F8FAFC;
+      border: 1px solid #38BDF8;
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      max-width: 390px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      transition: all 500ms ease;
+      z-index: 5;
+    }
+
+    .callout-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #38BDF8;
+      margin-bottom: 0.2rem;
+    }
+
+    .callout-text {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: #E2E8F0;
+    }
+
+    /* Subtitles Bar */
+    .subtitle-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      background: rgba(2, 6, 23, 0.88);
+      color: #FFFFFF;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+      max-width: 86%;
+      border: 1px solid rgba(255,255,255,0.14);
+      z-index: 6;
+    }
+
+    /* Start Overlay */
+    .start-veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.72);
+      backdrop-filter: blur(3px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      z-index: 10;
+      cursor: pointer;
+    }
+
+    .start-veil.hidden { display: none; }
+
+    .big-play {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: #fff;
+      border: none;
+      font-size: 1.8rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.5);
+      transition: transform 150ms ease;
+    }
+
+    .big-play:hover { transform: scale(1.07); }
+
+    /* Controls Bar */
+    .controls {
+      background: #0F172A;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: nowrap;
+    }
+
+    .ctrl-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.38rem 0.68rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .ctrl-btn.primary { background: var(--blue); border-color: var(--blue); }
+
+    .progress-wrap {
+      flex: 1;
+      height: 8px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 70px;
+      cursor: pointer;
+    }
+
+    .progress-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      transition: width 150ms linear;
+    }
+
+    .time-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Chapters Sidebar */
+    .chapters-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      height: fit-content;
+    }
+
+    .chapters-panel h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.2rem;
+    }
+
+    .chap-btn {
+      text-align: left;
+      background: #0F172A;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.75rem 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .chap-btn:hover { border-color: var(--teal); }
+
+    .chap-btn.active {
+      border-color: #38BDF8;
+      background: rgba(37, 99, 235, 0.16);
+    }
+
+    .chap-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #38BDF8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .chap-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin: 0.15rem 0;
+    }
+
+    .chap-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .player-wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="title-area">
+        <span class="badge-vid">🎬 VÍDEO TUTORIAL</span>
+        <div>
+          <strong style="font-size:0.95rem;">Guia Rápido para Iniciantes — Painel PLOA 2027 (MIDR)</strong>
+          <div style="font-size:0.75rem; color:var(--muted);">Explicação guiada com narração em português das 2 telas e do infográfico</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <a class="back-btn" href="index.html">← Voltar ao Painel</a>
+        <a class="back-btn" href="infografico.html">🧩 Ver Infográfico</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="player-wrap">
+    <div class="stage-container">
+      <div class="stage" id="stage">
+        <iframe id="preview-frame" src="index.html" title="Prévia do Painel"></iframe>
+        <div class="overlay" id="overlay"></div>
+        <div class="spotlight-ring" id="ring"></div>
+        <div class="callout" id="callout">
+          <div class="callout-title" id="callout-title">1. Menu Principal</div>
+          <div class="callout-text" id="callout-text">Alterne facilmente entre Visão Consolidada, Irrigação e Infográfico.</div>
+        </div>
+        <div class="subtitle-bar" id="subtitle">Clique em ▶ Reproduzir Tutorial para iniciar o guia narrado.</div>
+
+        <div class="start-veil" id="start-veil" onclick="startTutorial()">
+          <button class="big-play" aria-label="Reproduzir Tutorial">▶</button>
+          <div style="font-weight:700; font-size:1.05rem;">Assistir Vídeo Tutorial Narrado (~1 min)</div>
+          <div style="font-size:0.82rem; color:#CBD5E1;">Explica a Visão Consolidada, Irrigação (ADCT Art. 42) e Infográfico</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn primary" id="btn-play" onclick="togglePlay()">▶ Reproduzir</button>
+        <button class="ctrl-btn" onclick="prevChapter()">⏮ Anterior</button>
+        <button class="ctrl-btn" onclick="nextChapter()">Próximo ⏭</button>
+        <div class="progress-wrap" id="progress-wrap" onclick="seekChapter(event)">
+          <div class="progress-inner" id="progress-bar"></div>
+        </div>
+        <span class="time-lbl" id="time-lbl">Cap. 1/4 · 0:00</span>
+        <button class="ctrl-btn" id="btn-speed" onclick="toggleSpeed()">1.0x</button>
+      </div>
+    </div>
+
+    <aside class="chapters-panel">
+      <h2>Capítulos do Tutorial</h2>
+      <button class="chap-btn active" id="chap-0" onclick="goChapter(0, true)">
+        <div class="chap-num">Capítulo 1</div>
+        <div class="chap-title">Introdução &amp; Menu Superior</div>
+        <div class="chap-desc">Como navegar entre as duas telas do painel e acessar o infográfico.</div>
+      </button>
+      <button class="chap-btn" id="chap-1" onclick="goChapter(1, true)">
+        <div class="chap-num">Capítulo 2</div>
+        <div class="chap-title">Tela 1: Visão Consolidada</div>
+        <div class="chap-desc">KPIs, filtros por RP/Unidade, busca, gráficos clicáveis e tabela expansível.</div>
+      </button>
+      <button class="chap-btn" id="chap-2" onclick="goChapter(2, true)">
+        <div class="chap-num">Capítulo 3</div>
+        <div class="chap-title">Tela 2: Irrigação (ADCT Art. 42)</div>
+        <div class="chap-desc">Mínimos constitucionais (50% NE e 20% CO) e alerta do Centro-Oeste.</div>
+      </button>
+      <button class="chap-btn" id="chap-3" onclick="goChapter(3, true)">
+        <div class="chap-num">Capítulo 4</div>
+        <div class="chap-title">Infográfico &amp; Multiagentes</div>
+        <div class="chap-desc">Transparência do processo do PDF oficial até o painel no GitHub.</div>
+      </button>
+    </aside>
+  </main>
+
+  <audio id="audio-player" preload="auto"></audio>
+
+  <script>
+    const CHAPTERS = [
+      {
+        audio: 'audio_cap1.wav',
+        src: 'index.html#consolidado',
+        cues: [
+          { t: 0.0, sx: '50%', sy: '5%', cx: '50%', cy: '18%', title: 'Bem-vindo ao Painel PLOA 2027', text: 'Este painel reúne todos os números do Relatório Setorial do MIDR de forma simples e visual.', sub: 'Bem-vindo ao Painel do Relatório Setorial do PLOA 2027 do MIDR.' },
+          { t: 5.0, sx: '68%', sy: '4%', cx: '62%', cy: '18%', title: 'Menu Superior de Navegação', text: 'Aqui no topo você alterna com um clique entre a Visão Consolidada, Irrigação e o Infográfico.', sub: 'No menu superior, você alterna entre Visão Consolidada, Análise de Irrigação e Infográfico.' }
+        ]
+      },
+      {
+        audio: 'audio_cap2.wav',
+        src: 'index.html#consolidado',
+        cues: [
+          { t: 0.0, sx: '50%', sy: '30%', cx: '50%', cy: '44%', title: 'Grandes Números (KPIs)', text: 'Veja rapidamente: R$ 6,47 bi na Proposta, R$ 8,85 bi no Relatório Setorial e +R$ 2,38 bi de saldo líquido.', sub: 'Na tela Visão Consolidada, você vê os grandes números: Proposta, Relatório Setorial e saldo de emendas.' },
+          { t: 6.5, sx: '28%', sy: '18%', cx: '32%', cy: '32%', title: 'Filtros Simples (RP, Unidade e Busca)', text: 'Clique nos botões de RP (ex.: RP 7) ou escolha uma Unidade para filtrar toda a tela na hora.', sub: 'Use os botões de RP, escolha uma Unidade ou digite qualquer ação na barra de busca.' },
+          { t: 13.0, sx: '26%', sy: '54%', cx: '65%', cy: '48%', title: 'Gráficos Clicáveis & Tabela Expansível', text: 'Clique nas barras do gráfico para filtrar ou use as setinhas ▶ na tabela para abrir cada Ação e exportar para Excel.', sub: 'Clique nas barras do gráfico ou expanda a tabela nas setinhas para ver cada subtítulo e exportar para Excel.' }
+        ]
+      },
+      {
+        audio: 'audio_cap3.wav',
+        src: 'index.html#irrigacao',
+        cues: [
+          { t: 0.0, sx: '25%', sy: '24%', cx: '50%', cy: '36%', title: 'Regra Constitucional (ADCT Art. 42)', text: 'A Constituição exige que pelo menos 50% dos recursos de irrigação (SF 607) vão para o Nordeste e 20% para o Centro-Oeste.', sub: 'Na segunda tela, Irrigação, acompanhamos o cumprimento do artigo 42 do ADCT: 50% Nordeste e 20% Centro-Oeste.' },
+          { t: 7.5, sx: '25%', sy: '26%', cx: '28%', cy: '38%', title: 'Nordeste: 72,76% (✓ Conforme)', text: 'O Nordeste supera com folga o mínimo de 50%, recebendo R$ 73,87 milhões no Relatório Setorial.', sub: 'O Nordeste cumpre com folga, com 72,76 por cento.' },
+          { t: 12.0, sx: '75%', sy: '26%', cx: '70%', cy: '38%', title: 'Centro-Oeste: 19,82% (⚠ Alerta)', text: 'Após cortes técnicos (Parpré), o Centro-Oeste caiu de 20,00% para 19,82% — gerando alerta automático de déficit.', sub: 'Já o Centro-Oeste caiu para 19,82 por cento após os ajustes, gerando um alerta vermelho automático.' }
+        ]
+      },
+      {
+        audio: 'audio_cap4.wav',
+        src: 'infografico.html',
+        cues: [
+          { t: 0.0, sx: '50%', sy: '45%', cx: '50%', cy: '16%', title: 'Transparência Total do Processo', text: 'O Infográfico mostra passo a passo como os dados saíram do PDF oficial (págs. 75–91) até o Excel e este Painel.', sub: 'Clicando em Infográfico e Agentes, você acompanha como os dados saíram do PDF oficial e passaram pela auditoria.' },
+          { t: 5.5, sx: '50%', sy: '72%', cx: '50%', cy: '28%', title: '5 Agentes Especializados', text: 'Veja exatamente quais agentes atuaram na extração, análise orçamentária, design UX/UI, documentação e validação.', sub: 'Conheça os cinco agentes especializados que trabalharam juntos até a publicação no GitHub.' }
+        ]
+      }
+    ];
+
+    const audio = document.getElementById('audio-player');
+    const iframe = document.getElementById('preview-frame');
+    const stage = document.getElementById('stage');
+    const overlay = document.getElementById('overlay');
+    const ring = document.getElementById('ring');
+    const callout = document.getElementById('callout');
+    const calloutTitle = document.getElementById('callout-title');
+    const calloutText = document.getElementById('callout-text');
+    const subtitle = document.getElementById('subtitle');
+    const progressBar = document.getElementById('progress-bar');
+    const timeLbl = document.getElementById('time-lbl');
+    const btnPlay = document.getElementById('btn-play');
+    const startVeil = document.getElementById('start-veil');
+
+    let currentChap = 0;
+    let isPlaying = false;
+    let speeds = [1.0, 1.25, 1.5];
+    let speedIdx = 0;
+
+    function scaleIframe() {
+      const w = stage.clientWidth;
+      const scale = w / 1280;
+      iframe.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleIframe);
+    scaleIframe();
+
+    function applyCue(cue) {
+      overlay.style.setProperty('--sx', cue.sx);
+      overlay.style.setProperty('--sy', cue.sy);
+      ring.style.setProperty('--sx', cue.sx);
+      ring.style.setProperty('--sy', cue.sy);
+      callout.style.setProperty('--cx', cue.cx);
+      callout.style.setProperty('--cy', cue.cy);
+      calloutTitle.textContent = cue.title;
+      calloutText.textContent = cue.text;
+      subtitle.textContent = cue.sub;
+    }
+
+    function goChapter(idx, autoPlay) {
+      currentChap = idx;
+      document.querySelectorAll('.chap-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      const ch = CHAPTERS[idx];
+      if (!iframe.getAttribute('src').endsWith(ch.src)) {
+        iframe.src = ch.src;
+      }
+      if (ch.src.startsWith('index.html#') && iframe.contentWindow && typeof iframe.contentWindow.switchView === 'function') {
+        iframe.contentWindow.switchView(ch.src.split('#')[1]);
+      }
+      audio.src = ch.audio;
+      audio.playbackRate = speeds[speedIdx];
+      applyCue(ch.cues[0]);
+      if (autoPlay) {
+        startVeil.classList.add('hidden');
+        audio.play().catch(() => {});
+        isPlaying = true;
+        btnPlay.textContent = '⏸ Pausar';
+      }
+    }
+
+    function startTutorial() {
+      startVeil.classList.add('hidden');
+      goChapter(0, true);
+    }
+
+    function togglePlay() {
+      startVeil.classList.add('hidden');
+      if (!audio.src) { goChapter(0, true); return; }
+      if (audio.paused) {
+        audio.play();
+        isPlaying = true;
+        btnPlay.textContent = '⏸ Pausar';
+      } else {
+        audio.pause();
+        isPlaying = false;
+        btnPlay.textContent = '▶ Reproduzir';
+      }
+    }
+
+    function prevChapter() {
+      if (currentChap > 0) goChapter(currentChap - 1, true);
+    }
+
+    function nextChapter() {
+      if (currentChap < CHAPTERS.length - 1) goChapter(currentChap + 1, true);
+    }
+
+    function toggleSpeed() {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      audio.playbackRate = speeds[speedIdx];
+      document.getElementById('btn-speed').textContent = `${speeds[speedIdx].toFixed(2).replace(/\.00$/, '.0')}x`;
+    }
+
+    function seekChapter(e) {
+      if (!audio.duration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = pct * audio.duration;
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      const ch = CHAPTERS[currentChap];
+      const t = audio.currentTime;
+      const dur = audio.duration || 1;
+      progressBar.style.width = `${(t / dur) * 100}%`;
+      const mins = Math.floor(t / 60);
+      const secs = String(Math.floor(t % 60)).padStart(2, '0');
+      timeLbl.textContent = `Cap. ${currentChap + 1}/4 · ${mins}:${secs}`;
+
+      let activeCue = ch.cues[0];
+      for (const c of ch.cues) {
+        if (t >= c.t) activeCue = c;
+      }
+      applyCue(activeCue);
+    });
+
+    audio.addEventListener('ended', () => {
+      if (currentChap < CHAPTERS.length - 1) {
+        goChapter(currentChap + 1, true);
+      } else {
+        isPlaying = false;
+        btnPlay.textContent = '▶ Reproduzir';
+        progressBar.style.width = '100%';
+      }
+    });
+  </script>
+</body>
+</html>
