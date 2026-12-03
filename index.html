@@ -836,6 +836,9 @@
         <a class="info-link" href="infografico.html">
           🧩 Infográfico &amp; Agentes ↗
         </a>
+        <a class="info-link" href="tutorial.html">
+          🎬 Vídeo Tutorial ↗
+        </a>
       </nav>
     </div>
   </header>
@@ -10358,6 +10361,10 @@
     renderConsolidado();
     renderIrrigacao();
     if (window.location.hash === '#irrigacao') switchView('irrigacao');
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash.replace('#', '');
+      if (h === 'consolidado' || h === 'irrigacao') switchView(h);
+    });
   </script>
 </body>
 </html>
