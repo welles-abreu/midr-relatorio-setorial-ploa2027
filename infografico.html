@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Infográfico do fluxo multiagente que transformou o Relatório Setorial do MIDR (PLOA 2027) em base Excel contínua, auditoria BI e painel web interativo." />
+  <link rel="canonical" href="https://welles-abreu.github.io/midr-relatorio-setorial-ploa2027/infografico.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Infográfico do Processo Multiagente — Dados Orçamentários do MIDR (PLOA 2027)" />
+  <meta property="og:description" content="Documentação visual das 5 etapas do fluxo multiagente: PDF oficial, consolidação Excel, reconciliação BI e painel interativo." />
+  <meta property="og:url" content="https://welles-abreu.github.io/midr-relatorio-setorial-ploa2027/infografico.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <title>Infográfico do Processo Multiagente — Dados Orçamentários do MIDR (PLOA 2027)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -351,9 +358,17 @@
     @media (max-width: 600px) {
       .pipeline, .hero-stats { grid-template-columns: 1fr; }
     }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 9999;
+      background: #1e3a8a; color: #fff; padding: 8px 14px;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; outline: 3px solid #38bdf8; outline-offset: 2px; }
+    :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
   <header class="topbar">
     <div class="topbar-inner">
       <div>
@@ -393,7 +408,7 @@
     </div>
   </section>
 
-  <main class="wrap">
+  <main class="wrap" id="main-content">
     <h2 class="section-title">1. Fluxo Completo de Ponta a Ponta (5 Etapas)</h2>
     <div class="pipeline">
       <div class="step-card">

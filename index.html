@@ -3,11 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Painel interativo de dados orçamentários do MIDR no Relatório Setorial do PLOA 2027 (PLN 24/2026 — Área Temática IV), com visão consolidada e regionalização da Irrigação (ADCT Art. 42)." />
+  <link rel="canonical" href="https://welles-abreu.github.io/midr-relatorio-setorial-ploa2027/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Painel de Dados Orçamentários do MIDR — Relatório Setorial PLOA 2027" />
+  <meta property="og:description" content="Comparativo Proposta (A) × Relatório Setorial (E) do MIDR no PLOA 2027, com drill-down hierárquico e análise de Irrigação (ADCT Art. 42)." />
+  <meta property="og:url" content="https://welles-abreu.github.io/midr-relatorio-setorial-ploa2027/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <title>Painel de Dados Orçamentários do MIDR — Relatório Setorial PLOA 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF" crossorigin="anonymous"></script>
   <style>
     :root {
       --bg-canvas: #F4F6F9;
@@ -812,9 +819,17 @@
       .view-section.active { display: block !important; }
       .table-scroll { max-height: none; overflow: visible; }
     }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 9999;
+      background: #1e3a8a; color: #fff; padding: 8px 14px;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; outline: 3px solid #38bdf8; outline-offset: 2px; }
+    :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -843,7 +858,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="main-content">
     <!-- ==================== TELA 1: VISÃO CONSOLIDADA ==================== -->
     <section id="view-consolidado" class="view-section active" aria-labelledby="tab-consolidado">
       <div class="audit-banner">
@@ -10094,7 +10109,7 @@
           <td>
             <div class="tree-cell" style="padding-left:${depth * 18}px;">
               ${hasChildren
-                ? `<button class="chev-btn" onclick="toggleConsolidado('${encodeURIComponent(path)}')">${isOpen ? '▼' : '▶'}</button>`
+                ? `<button class="chev-btn" aria-expanded="${isOpen}" onclick="toggleConsolidado('${encodeURIComponent(path)}')">${isOpen ? '▼' : '▶'}</button>`
                 : `<span class="chev-spacer"></span>`}
               <span class="lvl-tag t${depth}">${lvlLabels[depth]}</span>
               <span>${highlightText(label, state.search)}</span>
@@ -10270,7 +10285,7 @@
           <td>
             <div class="tree-cell" style="padding-left:${depth * 18}px;">
               ${hasChildren
-                ? `<button class="chev-btn" onclick="toggleIrrig('${encodeURIComponent(path)}')">${isOpen ? '▼' : '▶'}</button>`
+                ? `<button class="chev-btn" aria-expanded="${isOpen}" onclick="toggleIrrig('${encodeURIComponent(path)}')">${isOpen ? '▼' : '▶'}</button>`
                 : `<span class="chev-spacer"></span>`}
               <span class="lvl-tag t${depth}">${lvlLabels[depth]}</span>
               <span>${escapeHtml(label)}</span>

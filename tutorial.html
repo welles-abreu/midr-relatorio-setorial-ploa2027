@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vídeo tutorial narrado em português explicando o Painel de Dados Orçamentários do MIDR (PLOA 2027), a regionalização da Irrigação (ADCT Art. 42) e o infográfico." />
+  <link rel="canonical" href="https://welles-abreu.github.io/midr-relatorio-setorial-ploa2027/tutorial.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vídeo Tutorial — Painel de Dados Orçamentários do MIDR (PLOA 2027)" />
+  <meta property="og:description" content="Guia rápido em vídeo narrado para explorar o Painel de Dados Orçamentários do MIDR no PLOA 2027." />
+  <meta property="og:url" content="https://welles-abreu.github.io/midr-relatorio-setorial-ploa2027/tutorial.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <title>Vídeo Tutorial — Painel de Dados Orçamentários do MIDR (PLOA 2027)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -331,9 +338,17 @@
     @media (max-width: 980px) {
       .player-wrap { grid-template-columns: 1fr; }
     }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 9999;
+      background: #1e3a8a; color: #fff; padding: 8px 14px;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; outline: 3px solid #38bdf8; outline-offset: 2px; }
+    :focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="title-area">
@@ -350,7 +365,7 @@
     </div>
   </header>
 
-  <main class="player-wrap">
+  <main class="player-wrap" id="main-content">
     <div class="stage-container">
       <div class="stage" id="stage">
         <iframe id="preview-frame" src="index.html" title="Prévia do Painel"></iframe>
