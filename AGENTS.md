@@ -1,8 +1,8 @@
-# AGENTS.md — Arquitetura Multiagente, Governança e Transparência (Dados Orçamentários do MIDR · PLOA 2027)
+# AGENTS.md — Arquitetura Multiagente, Governança e Transparência (Processo Legislativo Orçamentário 2027 — Dados Orçamentários do MIDR)
 
-Documentação técnica e de governança do projeto **Relatório Setorial PLOA 2027 (PLN 24/2026) — Ministério da Integração e do Desenvolvimento Regional (MIDR)**.
+Documentação técnica e de governança do projeto **Processo Legislativo Orçamentário 2027 — Dados Orçamentários do MIDR (PLN 24/2026 — PLOA 2027)**, abrangendo o **Relatório Setorial (Área Temática IV)** e o **Relatório Final Consolidado (Relatoria Geral)**.
 
-Este documento registra com total transparência o objetivo do projeto, a divisão de responsabilidades entre os agentes de IA envolvidos, as entradas e saídas de cada etapa, a auditoria cruzada entre o documento oficial do Congresso Nacional e a base do Power BI, a estrutura do repositório e os procedimentos para reprodução e atualização dos dados.
+Este documento registra com total transparência o objetivo do projeto, a divisão de responsabilidades entre os agentes de IA envolvidos, as entradas e saídas de cada etapa, a auditoria cruzada entre os documentos oficiais do Congresso Nacional e a base do Power BI, a estrutura do repositório e os procedimentos para reprodução e atualização dos dados.
 
 ---
 
@@ -19,9 +19,13 @@ O projeto tem como finalidade consolidar, auditar e disponibilizar de forma inte
    - Confrontar a consolidação integral do PDF oficial (`537 linhas`, `7 UOs`) com a extração agregada utilizada no painel de Business Intelligence (`painel_bi_dados.csv`, `279 registros`, `6 UOs`).
    - Documentar de forma explícita a divergência de escopo referente à **UO 53210 — Agência Nacional de Águas e Saneamento Básico (ANA)**, que integra o Relatório Setorial oficial do MIDR no PDF do Congresso Nacional (58 linhas, totalizando **R$ 639.360.239** no Relatório Setorial), mas não consta na base exportada do Power BI.
 3. **Visualização Interativa e Transparência**:
-   - Construir um **Painel HTML Interativo com 2 telas** (`index.html`) para exploração executiva, matriz drill-down e auditoria do mínimo constitucional de Irrigação (ADCT, art. 42).
-   - Construir um **Infográfico de Processo e Transparência** (`infografico.html`) apresentando a metodologia, os números consolidados e o fluxo multiagente.
-   - Publicar os entregáveis em repositório no **GitHub** (GitHub Pages / código aberto).
+   - Construir um **Painel HTML Interativo com 4 telas** (`index.html`, intitulado **Processo Legislativo Orçamentário 2027 — MIDR**): **Relatório Setorial**, **Relatório Geral**, **Irrigação Setorial** e **Irrigação Geral**, para exploração executiva, matriz drill-down e auditoria do mínimo constitucional de Irrigação (ADCT, art. 42).
+   - Construir um **Infográfico de Processo e Transparência** (`infografico.html`) apresentando a metodologia, os números consolidados, o fluxo multiagente e prompt de replicação.
+   - Construir um **Vídeo Tutorial Narrado** (`tutorial.html` + `audio_cap1..4.wav`) explicando o uso do painel e do infográfico para iniciantes.
+   - Publicar os entregáveis em repositório no **GitHub** (GitHub Pages com `.nojekyll` / código aberto).
+4. **Expansão e Auditoria do Relatório Final Consolidado (Relatoria Geral)**:
+   - Extrair integralmente os quadros orçamentários do MIDR constantes das **páginas 4224 a 4249** de `Relatorio_Final_Consolidado.pdf` (*Despesas por UO/Programa/Subtítulo — Orçamento Fiscal e da Seguridade Social*).
+   - Aplicar exatamente as mesmas regras de classificação (`Tipo`, `Unid_Orc`, `Reg_Irrig`, `SF`, `Acao_Desc`, `Subt_Desc`) e o mesmo recorte de **6 UOs (sem a UO `53210 - ANA`)**, garantindo **aderência exata (`R$ 0,00` de diferença)** na `Proposta (A)` e no `Relatório Setorial (B)` em todas as 279 chaves equivalentes.
 
 ---
 
@@ -39,6 +43,27 @@ A auditoria cruzada entre o arquivo consolidado do PDF (`midr_dados.tsv` / `midr
 
 > **Observação de Auditoria — UO 53210 (ANA):**
 > O Relatório Setorial do MIDR (PLN 24/2026, págs. 75–91) contempla **7 Unidades Orçamentárias**: `53101` (MIDR Administração Direta — 198 linhas), `53201` (CODEVASF — 147 linhas), `53202` (SUDAM — 28 linhas), `53203` (SUDENE — 23 linhas), `53204` (DNOCS — 54 linhas), `53207` (SUDECO — 29 linhas) e `53210` (ANA — 58 linhas). A base `painel_bi_dados.csv` consolida os dados em nível de ação/subtítulo/RP/ESF (`279` registros) apenas para as 6 primeiras UOs, razão pela qual os indicadores derivados exclusivamente do Power BI somam **R$ 8.850.697.871**, enquanto o total setorial completo no documento oficial do Congresso Nacional é de **R$ 9.490.058.110**. Ambas as visões são preservadas e explicitadas no painel para garantir rastreabilidade integral.
+
+### 2.1. Auditoria do Relatório Final Consolidado (Relatoria Geral — Págs. 4224–4249)
+
+A extração de `Relatorio_Final_Consolidado.pdf` (`midr_relatorio_geral_2027.tsv`, **563 linhas** nas 7 UOs, **505 linhas** sem a UO `53210 - ANA`) foi auditada linha a linha (`Rel. Setorial (B) + Acréscimos (C) - Cancelamentos (D) == Rel. Geral (E)`, com **0 erros**), fechada com as tabelas-resumo das páginas **3565** (`Órgão 53000`) e **3573** (`UOs 53101–53210`) e segregada no mesmo recorte das 6 UOs (`dados_painel_geral.json`, **293 registros agregados**):
+
+| Escopo / Comparativo | Registros | Proposta (A) | Rel. Setorial (B) | Acréscimos (C) | Cancelamentos (D) | Rel. Geral (E) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Relatório Geral — 6 UOs (Painel, sem ANA)** | **293** *(505 linhas)* | **R$ 6.473.443.670** | **R$ 8.850.697.871** | **R$ 3.755.873.411** | **R$ 402.602.256** | **R$ 12.203.969.026** |
+| **Relatório Setorial — 6 UOs (Power BI)** | **279** *(479 linhas)* | **R$ 6.473.443.670** | **R$ 8.850.697.871** | — | — | — |
+| **Diferença nas 279 chaves comuns** | — | **R$ 0** | **R$ 0** | — | — | — |
+| **UO 53210 — ANA (excluída do painel)** | *(58 linhas)* | R$ 638.397.864 | R$ 639.360.239 | R$ 0 | R$ 0 | R$ 639.360.239 |
+| **Total Geral MIDR no PDF (7 UOs)** | *(563 linhas)* | **R$ 7.111.841.534** | **R$ 9.490.058.110** | **R$ 3.755.873.411** | **R$ 402.602.256** | **R$ 12.843.329.265** |
+
+#### Auditoria Constitucional da Irrigação (`SF = 607`, ADCT Art. 42) — Setorial vs. Geral
+
+| Região (`Reg_Irrig`) | Proposta (A) *(Setorial = Geral)* | % Prop. | Rel. Setorial (B) | % Set. | Rel. Geral (E) | % Geral | Status ADCT Art. 42 (Geral) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **Nordeste** *(mín. 50%)* | R$ 74.222.500 | 72,67% | R$ 73.873.246 | 72,76% | **R$ 73.094.269** | **76,17%** | `✓ Conforme` |
+| **Centro-Oeste** *(mín. 20%)* | R$ 20.426.887 | 20,00% | R$ 20.121.335 | 19,82% | **R$ 16.720.259** | **17,42%** | `⚠ Abaixo do Mínimo` |
+| **Nacional** | R$ 7.485.047 | 7,33% | R$ 7.530.164 | 7,42% | **R$ 6.149.305** | **6,41%** | — |
+| **Total Irrigação (`SF = 607`)** | **R$ 102.134.434** | **100,00%** | **R$ 101.524.745** | **100,00%** | **R$ 95.963.833** | **100,00%** | — |
 
 ---
 
@@ -85,9 +110,13 @@ flowchart TD
 
 | Arquivo | Papel no Repositório | Origem / Responsável |
 | --- | --- | --- |
-| `index.html` | Aplicação web principal (**Painel HTML Interativo com 2 telas**): visão executiva com KPIs, rankings, análise de emendas/acréscimos, auditoria constitucional de Irrigação (ADCT art. 42), nota de transparência sobre a UO 53210 (ANA) e matriz drill-down responsiva. | Orquestrador Principal + `ux-ui-architect` + `midr-data-analyst` |
-| `infografico.html` | Página estática de **Infográfico de Transparência**: síntese visual do Relatório Setorial PLOA 2027 (MIDR), reconciliação de dados e explicação didática da arquitetura multiagente utilizada. | Orquestrador Principal + `process-documenter` |
-| `AGENTS.md` | Documento de governança, transparência do fluxo multiagente, auditoria cruzada e guia de reprodutibilidade. | `process-documenter` |
+| `index.html` | Aplicação web principal (**Processo Legislativo Orçamentário 2027 — MIDR**, com **4 telas**: *Relatório Setorial*, *Relatório Geral*, *Irrigação Setorial* e *Irrigação Geral*): KPIs, gráficos interativos, auditoria constitucional de Irrigação (ADCT art. 42) e matriz drill-down responsiva. | Orquestrador Principal + `ux-ui-architect` + `midr-data-analyst` |
+| `infografico.html` | Página estática de **Infográfico de Transparência**: síntese visual do processo, reconciliação de dados, arquitetura multiagente e prompt de replicação. | Orquestrador Principal + `process-documenter` |
+| `tutorial.html` | Página do **Vídeo Tutorial Narrado** em português (`audio_cap1.wav` a `audio_cap4.wav`) explicando o painel e o infográfico para iniciantes. | Orquestrador Principal |
+| `AGENTS.md` | Documento de governança, transparência do fluxo multiagente, auditoria cruzada (Setorial + Geral) e guia de reprodutibilidade. | `process-documenter` |
+| `.nojekyll` | Marcador para publicação estática direta no GitHub Pages sem processamento Jekyll. | Orquestrador Principal |
+| `midr_relatorio_geral_2027.tsv` | Base tabular UTF-8 delimitada por tabulação (**563 linhas**), extraída das páginas 4224–4249 de `Relatorio_Final_Consolidado.pdf`. | Orquestrador Principal |
+| `dados_painel_geral.json` | Base agregada do Relatório Geral (**293 registros**, recorte de 6 UOs sem `53210 - ANA`) embutida em `index.html`. | Orquestrador Principal |
 | `painel_bi_dados.csv` | Base agregada exportada do Power BI contendo **279 registros** (6 UOs, sem a UO 53210 - ANA), utilizada como insumo analítico pelo `midr-data-analyst` (`SumRel__Setorial__E_ = R$ 8.850.697.871`). | Base de origem Power BI |
 | `midr_relatorio_setorial_ploa2027_consolidado.xlsx` | Planilha Excel consolidada e auditável com **537 linhas de dados** (cabeçalho congelado na linha 1, autofiltro `A1:R538`, 7 UOs, totalizando `R$ 9.490.058.110` na coluna `Rel. Setorial (E)` com fórmula dinâmica `=N+O+P+Q`). | Orquestrador Principal (`build_excel.ps1`) |
 | `midr_dados.tsv` | Base tabular intermediária em UTF-8 delimitada por tabulação (`537` linhas de dados + cabeçalho), extraída das páginas 75 a 91 do PDF oficial do Congresso Nacional. | Orquestrador Principal |
