@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Processo Legislativo Orçamentário 2027 — ANA (UO 53210)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #F4F6F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-hover: #EEF4FF;
+      --brand-primary: #0B3C6D;
+      --brand-secondary: #1351B4;
+      --brand-accent: #0E7490;
+      --delta-pos: #15803D;
+      --delta-pos-bg: #DCFCE7;
+      --delta-neg: #B91C1C;
+      --delta-neg-bg: #FEE2E2;
+      --warn-text: #B45309;
+      --warn-bg: #FEF3C7;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.8rem; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 150ms ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--brand-primary);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--brand-primary);
+      color: #fff;
+      box-shadow: 0 1px 3px rgba(11, 60, 109, 0.25);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-light);
+      margin: 0 0.25rem;
+    }
+
+    .info-link {
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 150ms ease;
+      background: var(--bg-surface);
+    }
+
+    .info-link:hover {
+      border-color: var(--brand-secondary);
+      color: var(--brand-secondary);
+      background: var(--bg-hover);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeSlide 180ms ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Audit Notice Banner */
+    .audit-banner {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E3A8A;
+      border-radius: var(--radius-md);
+      padding: 0.65rem 1rem;
+      font-size: 0.8125rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.9rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .filter-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .rp-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.36rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--brand-secondary);
+      color: var(--brand-secondary);
+    }
+
+    .pill-btn.active {
+      background: var(--brand-secondary);
+      border-color: var(--brand-secondary);
+      color: #fff;
+    }
+
+    .select-input, .search-input {
+      height: 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0 0.75rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .select-input:focus, .search-input:focus {
+      outline: 2px solid rgba(19, 81, 180, 0.2);
+      border-color: var(--brand-secondary);
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 250px;
+      flex: 1;
+    }
+
+    .search-input {
+      width: 100%;
+      padding-right: 2rem;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .search-clear.visible { display: block; }
+
+    .filter-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .count-badge {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 0.38rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-secondary, .btn-primary {
+      height: 36px;
+      padding: 0 0.85rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 140ms ease;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      border: 1px solid var(--brand-secondary);
+      background: var(--brand-secondary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--brand-secondary);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-card.accent { border-top-color: var(--brand-accent); }
+    .kpi-card.pos { border-top-color: var(--delta-pos); }
+    .kpi-card.neg { border-top-color: var(--delta-neg); }
+
+    .kpi-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-value.pos { color: var(--delta-pos); }
+    .kpi-value.neg { color: var(--delta-neg); }
+
+    .kpi-sub {
+      margin-top: 0.35rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .badge-pos { background: var(--delta-pos-bg); color: var(--delta-pos); }
+    .badge-neg { background: var(--delta-neg-bg); color: var(--delta-neg); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-neutral { background: #E2E8F0; color: #334155; }
+
+    /* Tooltip */
+    .tip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: #334155;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: help;
+    }
+
+    .tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      background: #0F172A;
+      color: #F8FAFC;
+      font-size: 0.74rem;
+      font-weight: 400;
+      line-height: 1.35;
+      padding: 0.55rem 0.7rem;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 140ms ease;
+      z-index: 60;
+      text-align: left;
+    }
+
+    .tip:hover::after, .tip:focus::after {
+      opacity: 1;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .charts-grid.irrig {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+    }
+
+    .card-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .chart-box {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    /* Matrix Table */
+    .matrix-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .matrix-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-xs {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.32rem 0.6rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-xs:hover {
+      background: var(--bg-hover);
+      color: var(--brand-secondary);
+      border-color: var(--brand-secondary);
+    }
+
+    .table-scroll {
+      max-height: 620px;
+      overflow: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    table.matrix thead th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--brand-primary);
+      color: #fff;
+      font-weight: 600;
+      text-align: right;
+      padding: 0.65rem 0.75rem;
+      white-space: nowrap;
+      border-bottom: 2px solid #082B4E;
+    }
+
+    table.matrix thead th:first-child {
+      text-align: left;
+      min-width: 340px;
+    }
+
+    table.matrix tbody tr {
+      border-bottom: 1px solid var(--border-light);
+      transition: background 100ms ease;
+    }
+
+    table.matrix tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    table.matrix tbody tr.lvl-0 {
+      background: #F1F5F9;
+      font-weight: 700;
+    }
+
+    table.matrix tbody tr.lvl-1 {
+      background: #F8FAFC;
+      font-weight: 600;
+    }
+
+    table.matrix tbody tr.total-row {
+      background: #0F172A;
+      color: #fff;
+      font-weight: 700;
+      position: sticky;
+      bottom: 0;
+      z-index: 9;
+    }
+
+    table.matrix td {
+      padding: 0.52rem 0.75rem;
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    table.matrix td:first-child {
+      text-align: left;
+    }
+
+    .tree-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .chev-btn {
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      border-radius: 4px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.68rem;
+      color: var(--brand-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chev-spacer {
+      width: 20px;
+      flex-shrink: 0;
+    }
+
+    .lvl-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      background: #E2E8F0;
+      color: #334155;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .lvl-tag.t0 { background: #DBEAFE; color: #1E40AF; }
+    .lvl-tag.t1 { background: #E0F2FE; color: #0369A1; }
+    .lvl-tag.t2 { background: #F1F5F9; color: #475569; }
+    .lvl-tag.t3 { background: #FEF3C7; color: #92400E; }
+
+    mark {
+      background: #FEF08A;
+      color: #0F172A;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* Irrigacao ADCT Cards */
+    .scope-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #E0F2FE;
+      border: 1px solid #BAE6FD;
+      color: #0369A1;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .adct-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .adct-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .adct-card.alert {
+      border-left: 4px solid var(--delta-neg);
+      background: linear-gradient(to right, #FFF5F5, #FFFFFF 35%);
+    }
+
+    .adct-card.ok {
+      border-left: 4px solid var(--delta-pos);
+    }
+
+    .adct-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .adct-region {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+    }
+
+    .adct-rule {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .adct-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .adct-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.8rem;
+    }
+
+    .adct-box-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .adct-box-pct {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0.15rem 0;
+    }
+
+    .adct-box-val {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      position: relative;
+      height: 16px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: visible;
+      margin: 0.65rem 0 0.45rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 300ms ease;
+    }
+
+    .progress-cut {
+      position: absolute;
+      top: -5px;
+      bottom: -5px;
+      width: 2px;
+      background: #0F172A;
+      z-index: 2;
+    }
+
+    .progress-cut-label {
+      position: absolute;
+      top: -19px;
+      transform: translateX(-50%);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #0F172A;
+      white-space: nowrap;
+    }
+
+    .adct-note {
+      font-size: 0.78rem;
+      margin-top: 0.55rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .adct-note.alert { background: var(--delta-neg-bg); color: var(--delta-neg); }
+    .adct-note.ok { background: var(--delta-pos-bg); color: var(--delta-pos); }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 1199px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts-grid, .charts-grid.irrig, .adct-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .filter-actions { margin-left: 0; width: 100%; }
+    }
+
+    @media print {
+      .topbar, .filter-bar, .matrix-controls { display: none !important; }
+      .view-section.active { display: block !important; }
+      .table-scroll { max-height: none; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">ANA</div>
+        <div>
+          <div class="brand-title">Processo Legislativo Orçamentário 2027 — ANA (UO 53210)</div>
+          <div class="brand-sub">Agência Nacional de Águas e Saneamento Básico · PLN 24/2026 · Valores em R$ 1,00</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" role="tablist" aria-label="Telas do Painel ANA">
+        <button class="tab-btn" id="tab-setorial" role="tab" aria-selected="true" onclick="switchView('setorial')">
+          📊 Relatório Setorial
+        </button>
+        <button class="tab-btn" id="tab-geral" role="tab" aria-selected="false" onclick="switchView('geral')">
+          🏛️ Relatório Geral
+        </button>
+        <div class="nav-divider"></div>
+        <a class="info-link" href="../index.html">
+          ← Painel MIDR
+        </a>
+        <a class="info-link" href="../infografico.html">
+          🧩 Infográfico ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="view-consolidado" class="view-section active">
+      <div class="audit-banner" id="audit-banner-ana"></div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label">Resultado Primário (RP)</span>
+          <div class="rp-pills" id="rp-pills"></div>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filter-prog">Programa Orçamentário</label>
+          <select id="filter-prog" class="select-input">
+            <option value="ALL">Todos os Programas</option>
+          </select>
+        </div>
+
+        <div class="filter-group search-wrap">
+          <label class="filter-label" for="filter-search">Buscar Ação ou Subtítulo</label>
+          <input id="filter-search" type="text" class="search-input" placeholder="Ex.: 20VR, 214T, Saneamento, Barragens..." />
+          <button id="clear-search" class="search-clear" title="Limpar busca">×</button>
+        </div>
+
+        <div class="filter-actions">
+          <span id="count-ana" class="count-badge tabular">—</span>
+          <button id="btn-clear-filters" class="btn-secondary" disabled>Limpar Filtros</button>
+          <button id="btn-export-csv" class="btn-primary">⬇ Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">Proposta PLOA 2027 (A)</div>
+          <div class="kpi-value tabular" id="kpi-proposta">—</div>
+          <div class="kpi-sub tabular" id="kpi-proposta-exact">—</div>
+        </div>
+        <div class="kpi-card accent">
+          <div class="kpi-title" id="kpi-rel-title">Relatório Setorial (B)</div>
+          <div class="kpi-value tabular" id="kpi-rel">—</div>
+          <div class="kpi-sub tabular" id="kpi-rel-exact">—</div>
+        </div>
+        <div class="kpi-card pos" id="kpi-delta-card">
+          <div class="kpi-title">
+            <span id="kpi-delta-label">Emendas / Variação (B - A)</span>
+            <span class="tip" tabindex="0" data-tip="Diferença líquida entre o relatório selecionado e a Proposta Original (A). Inclui acréscimos de emendas, cancelamentos e ajustes técnicos do Parecer Preliminar (Parpré).">ⓘ</span>
+          </div>
+          <div class="kpi-value tabular" id="kpi-delta">—</div>
+          <div class="kpi-sub tabular" id="kpi-delta-sub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title" id="kpi-share-title">Participação Líquida (B - A) / B</div>
+          <div class="kpi-value tabular" id="kpi-share">—</div>
+          <div class="kpi-sub tabular" id="kpi-acoes-count">—</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="chart-prog-title">Proposta (A) vs. Relatório Setorial (B) por Programa</div>
+              <div class="card-sub">Clique em uma barra para filtrar a matriz por Programa</div>
+            </div>
+            <span id="chart-filter-badge" class="badge badge-neutral" style="display:none;">Filtro gráfico ativo</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-prog"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="chart-rp-title">Composição do Relatório Setorial por RP</div>
+              <div class="card-sub">Financeiro (0), Obrigatórias (1), Discricionárias (2) e Emendas (6)</div>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-rp"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="matrix-toolbar">
+          <div>
+            <div class="card-title">Detalhamento Orçamentário Hierárquico — UO 53210 (ANA)</div>
+            <div class="card-sub">Estrutura: Programa &gt; Ação &gt; Subtítulo &gt; RP</div>
+          </div>
+          <div class="matrix-controls">
+            <button class="btn-xs" onclick="expandAllMatrix(3)">+ Expandir Tudo</button>
+            <button class="btn-xs" onclick="expandAllMatrix(1)">Nível Programas</button>
+            <button class="btn-xs" onclick="expandAllMatrix(0)">− Recolher Tudo</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Discriminação (Programa / Ação / Subtítulo / RP)</th>
+                <th>Proposta (A)</th>
+                <th id="th-col-b">Rel. Setorial (B)</th>
+                <th>
+                  <span id="th-col-delta">Emendas (B - A)</span>
+                  <span class="tip" tabindex="0" data-tip="Inclui Acréscimos de Emendas (+), Cancelamentos (-) e Ajustes Parpré (-).">?</span>
+                </th>
+                <th>% Δ</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-ana"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const RAW_ANA_SETORIAL = [
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "09.272.0032.0181.0053",
+    "SF": 272,
+    "ESF": "S",
+    "RP": 1,
+    "Acao": "0181",
+    "Acao_Desc": "0181 - Aposentadorias e Pensões Civis da União",
+    "Subt_Desc": "0181.0053 - No Distrito Federal",
+    "SumProposta__A_": 10099406,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 10099406,
+    "SumRel__Geral__E_": 10099406
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.122.0032.2000.0001",
+    "SF": 122,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "2000",
+    "Acao_Desc": "2000 - Administração da Unidade",
+    "Subt_Desc": "2000.0001 - Nacional",
+    "SumProposta__A_": 45693306,
+    "SumAjustes_Parpré__B_": -118470,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 45574836,
+    "SumRel__Geral__E_": 45574836
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.122.0032.20TP.0053",
+    "SF": 122,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "20TP",
+    "Acao_Desc": "20TP - Ativos Civis da União",
+    "Subt_Desc": "20TP.0053 - No Distrito Federal",
+    "SumProposta__A_": 152637592,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 152637592,
+    "SumRel__Geral__E_": 152637592
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.122.0032.216H.0001",
+    "SF": 122,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "216H",
+    "Acao_Desc": "216H - Ajuda de Custo para Moradia ou Auxílio-Moradia a Agentes Públicos",
+    "Subt_Desc": "216H.0001 - Nacional",
+    "SumProposta__A_": 700000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 700000,
+    "SumRel__Geral__E_": 700000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.331.0032.2004.0053",
+    "SF": 331,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "2004",
+    "Acao_Desc": "2004 - Assistência Médica e Odontológica aos Servidores Civis, Empregados, Militares e seus Dependentes",
+    "Subt_Desc": "2004.0053 - No Distrito Federal",
+    "SumProposta__A_": 3877560,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 3877560,
+    "SumRel__Geral__E_": 3877560
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.331.0032.212B.0053",
+    "SF": 331,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "212B",
+    "Acao_Desc": "212B - Benefícios Obrigatórios aos Servidores Civis, Empregados, Militares e seus Dependentes",
+    "Subt_Desc": "212B.0053 - No Distrito Federal",
+    "SumProposta__A_": 5595936,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 5595936,
+    "SumRel__Geral__E_": 5595936
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.846.0032.09HB.0053",
+    "SF": 846,
+    "ESF": "F",
+    "RP": 0,
+    "Acao": "09HB",
+    "Acao_Desc": "09HB - Contribuição da União, de suas Autarquias e Fundações para o Custeio do Regime de Previdência dos Servidores Públicos Federais",
+    "Subt_Desc": "09HB.0053 - No Distrito Federal",
+    "SumProposta__A_": 20636052,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 20636052,
+    "SumRel__Geral__E_": 20636052
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0909",
+    "Programa": "0909 - Operações Especiais: Outros Encargos Especiais",
+    "Funcional/Programática": "28.846.0909.00S6.0053",
+    "SF": 846,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00S6",
+    "Acao_Desc": "00S6 - Benefício Especial - Lei nº 12.618, de 2012",
+    "Subt_Desc": "00S6.0053 - No Distrito Federal",
+    "SumProposta__A_": 13000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 13000,
+    "SumRel__Geral__E_": 13000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0999",
+    "Programa": "0999 - Reserva de Contingência",
+    "Funcional/Programática": "99.999.0999.0Z00.6488",
+    "SF": 999,
+    "ESF": "F",
+    "RP": 0,
+    "Acao": "0Z00",
+    "Acao_Desc": "0Z00 - Reserva de Contingência - Financeira",
+    "Subt_Desc": "0Z00.6488 - Reserva de contingência – Recursos indisponibilizados em decorrência do inciso I do art. 14 da LC nº 235, de 2026",
+    "SumProposta__A_": 7500000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 7500000,
+    "SumRel__Geral__E_": 7500000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0999",
+    "Programa": "0999 - Reserva de Contingência",
+    "Funcional/Programática": "99.999.0999.0Z00.6497",
+    "SF": 999,
+    "ESF": "F",
+    "RP": 0,
+    "Acao": "0Z00",
+    "Acao_Desc": "0Z00 - Reserva de Contingência - Financeira - Reserva de Contingência",
+    "Subt_Desc": "0Z00.6497 - Recursos provenientes de receitas próprias e vinculadas, inclusive doações e convênios",
+    "SumProposta__A_": 21420576,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 21420576,
+    "SumRel__Geral__E_": 21420576
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "1158",
+    "Programa": "1158 - Enfrentamento da Emergência Climática",
+    "Funcional/Programática": "18.544.1158.21IY.0001",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "21IY",
+    "Acao_Desc": "21IY - Fortalecimento da Segurança Hídrica e da Resiliência dos Recursos Hídricos frente às Mudanças Climáticas",
+    "Subt_Desc": "21IY.0001 - Nacional",
+    "SumProposta__A_": 6740988,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 6740988,
+    "SumRel__Geral__E_": 6740988
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "1158",
+    "Programa": "1158 - Enfrentamento da Emergência Climática",
+    "Funcional/Programática": "18.544.1158.21IY.0001",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 6,
+    "Acao": "21IY",
+    "Acao_Desc": "21IY - Fortalecimento da Segurança Hídrica e da Resiliência dos Recursos Hídricos frente às Mudanças Climáticas",
+    "Subt_Desc": "21IY.0001 - Nacional",
+    "SumProposta__A_": 0,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 1100000,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 1100000,
+    "SumRel__Geral__E_": 1100000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "1158",
+    "Programa": "1158 - Enfrentamento da Emergência Climática",
+    "Funcional/Programática": "18.544.1158.2378.0001",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "2378",
+    "Acao_Desc": "2378 - Operação da Rede Hidrometeorológica e produção de informações hidrológicas",
+    "Subt_Desc": "2378.0001 - Nacional",
+    "SumProposta__A_": 68000000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 68000000,
+    "SumRel__Geral__E_": 68000000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2304",
+    "Programa": "2304 - Ciência, Tecnologia e Inovação para o Desenvolvimento Social",
+    "Funcional/Programática": "19.572.2304.21IZ.0001",
+    "SF": 572,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "21IZ",
+    "Acao_Desc": "21IZ - Pesquisa Aplicada, Desenvolvimento e Inovação em Recursos Hídricos e Saneamento",
+    "Subt_Desc": "21IZ.0001 - Nacional",
+    "SumProposta__A_": 300000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 300000,
+    "SumRel__Geral__E_": 300000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.125.2321.4926.0001",
+    "SF": 125,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "4926",
+    "Acao_Desc": "4926 - Regulação e Fiscalização dos Usos de Recursos Hídricos, dos Serviços de Irrigação e Adução de Água Bruta e da Segurança de Barragens",
+    "Subt_Desc": "4926.0001 - Nacional",
+    "SumProposta__A_": 9306775,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 9306775,
+    "SumRel__Geral__E_": 9306775
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6024",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6024 - Na Bacia do Rio Paraíba do Sul",
+    "SumProposta__A_": 22377913,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 22377913,
+    "SumRel__Geral__E_": 22377913
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6025",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6025 - Na Bacia do Rio Doce",
+    "SumProposta__A_": 15999631,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 15999631,
+    "SumRel__Geral__E_": 15999631
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6027",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6027 - Na Bacia do Rio São Francisco",
+    "SumProposta__A_": 51180055,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 51180055,
+    "SumRel__Geral__E_": 51180055
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6028",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6028 - Na Bacia do Rio Verde Grande",
+    "SumProposta__A_": 47554,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 47554,
+    "SumRel__Geral__E_": 47554
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6029",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6029 - Na Bacia do Rio Paranaíba",
+    "SumProposta__A_": 15783056,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 15783056,
+    "SumRel__Geral__E_": 15783056
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6030",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6030 - Na Bacia dos Rios Piracicaba, Capivari e Jundiaí",
+    "SumProposta__A_": 22209696,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 22209696,
+    "SumRel__Geral__E_": 22209696
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6046",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6046 - Na Bacia do Rio Grande",
+    "SumProposta__A_": 18157755,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 18157755,
+    "SumRel__Geral__E_": 18157755
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6047",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6047 - Na Bacia do Rio Piancó-Piranhas-Açu",
+    "SumProposta__A_": 47554,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 47554,
+    "SumRel__Geral__E_": 47554
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6024",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6024 - Na Bacia do Rio Paraíba do Sul",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": -207,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6025",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6025 - Na Bacia do Rio Doce",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": -207,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6027",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6027 - Na Bacia do Rio São Francisco",
+    "SumProposta__A_": 10218852,
+    "SumAjustes_Parpré__B_": -42327,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 10176525,
+    "SumRel__Geral__E_": 10176525
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6028",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6028 - Na Bacia do Rio Verde Grande",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": -207,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6029",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6029 - Na Bacia do Rio Paranaíba",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": -207,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6030",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6030 - Na Bacia dos Rios Piracicaba, Capivari e Jundiaí",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": -207,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6046",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6046 - Na Bacia do Rio Grande",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": -207,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6047",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6047 - Na Bacia do Rio Piancó-Piranhas-Açu",
+    "SumProposta__A_": 7981148,
+    "SumAjustes_Parpré__B_": -33058,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 7948090,
+    "SumRel__Geral__E_": 7948090
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.20WI.0001",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "20WI",
+    "Acao_Desc": "20WI - Implementação da Política Nacional de Recursos Hídricos",
+    "Subt_Desc": "20WI.0001 - Nacional",
+    "SumProposta__A_": 114073459,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 100000,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 114173459,
+    "SumRel__Geral__E_": 114173459
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2322",
+    "Programa": "2322 - Saneamento Básico",
+    "Funcional/Programática": "18.512.2322.219R.0001",
+    "SF": 512,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "219R",
+    "Acao_Desc": "219R - Melhoria da Qualidade Regulatória do Setor de Saneamento",
+    "Subt_Desc": "219R.0001 - Nacional",
+    "SumProposta__A_": 7500000,
+    "SumAjustes_Parpré__B_": -42528,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 7457472,
+    "SumRel__Geral__E_": 7457472
+  }
+];
+    const RAW_ANA_GERAL = [
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "09.272.0032.0181.0053",
+    "SF": 272,
+    "ESF": "S",
+    "RP": 1,
+    "Acao": "0181",
+    "Acao_Desc": "0181 - Aposentadorias e Pensões Civis da União",
+    "Subt_Desc": "0181.0053 - No Distrito Federal",
+    "SumProposta__A_": 10099406,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 10099406,
+    "SumRel__Geral__E_": 10099406
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.122.0032.2000.0001",
+    "SF": 122,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "2000",
+    "Acao_Desc": "2000 - Administração da Unidade",
+    "Subt_Desc": "2000.0001 - Nacional",
+    "SumProposta__A_": 45693306,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 45574836,
+    "SumRel__Geral__E_": 45574836
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.122.0032.20TP.0053",
+    "SF": 122,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "20TP",
+    "Acao_Desc": "20TP - Ativos Civis da União",
+    "Subt_Desc": "20TP.0053 - No Distrito Federal",
+    "SumProposta__A_": 152637592,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 152637592,
+    "SumRel__Geral__E_": 152637592
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.122.0032.216H.0001",
+    "SF": 122,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "216H",
+    "Acao_Desc": "216H - Ajuda de Custo para Moradia ou Auxílio-Moradia a Agentes Públicos",
+    "Subt_Desc": "216H.0001 - Nacional",
+    "SumProposta__A_": 700000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 700000,
+    "SumRel__Geral__E_": 700000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.331.0032.2004.0053",
+    "SF": 331,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "2004",
+    "Acao_Desc": "2004 - Assistência Médica e Odontológica aos Servidores Civis, Empregados, Militares e seus Dependentes",
+    "Subt_Desc": "2004.0053 - No Distrito Federal",
+    "SumProposta__A_": 3877560,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 3877560,
+    "SumRel__Geral__E_": 3877560
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.331.0032.212B.0053",
+    "SF": 331,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "212B",
+    "Acao_Desc": "212B - Benefícios Obrigatórios aos Servidores Civis, Empregados, Militares e seus Dependentes",
+    "Subt_Desc": "212B.0053 - No Distrito Federal",
+    "SumProposta__A_": 5595936,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 5595936,
+    "SumRel__Geral__E_": 5595936
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0032",
+    "Programa": "0032 - Programa de Gestão e Manutenção do Poder Executivo",
+    "Funcional/Programática": "18.846.0032.09HB.0053",
+    "SF": 846,
+    "ESF": "F",
+    "RP": 0,
+    "Acao": "09HB",
+    "Acao_Desc": "09HB - Contribuição da União, de suas Autarquias e Fundações para o Custeio do Regime de Previdência dos Servidores Públicos Federais",
+    "Subt_Desc": "09HB.0053 - No Distrito Federal",
+    "SumProposta__A_": 20636052,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 20636052,
+    "SumRel__Geral__E_": 20636052
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0909",
+    "Programa": "0909 - Operações Especiais: Outros Encargos Especiais",
+    "Funcional/Programática": "28.846.0909.00S6.0053",
+    "SF": 846,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00S6",
+    "Acao_Desc": "00S6 - Benefício Especial - Lei nº 12.618, de 2012",
+    "Subt_Desc": "00S6.0053 - No Distrito Federal",
+    "SumProposta__A_": 13000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 13000,
+    "SumRel__Geral__E_": 13000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0999",
+    "Programa": "0999 - Reserva de Contingência",
+    "Funcional/Programática": "99.999.0999.0Z00.6488",
+    "SF": 999,
+    "ESF": "F",
+    "RP": 0,
+    "Acao": "0Z00",
+    "Acao_Desc": "0Z00 - Reserva de Contingência - Financeira",
+    "Subt_Desc": "0Z00.6488 - Reserva de contingência – Recursos indisponibilizados em decorrência do inciso I do art. 14 da LC nº 235, de 2026",
+    "SumProposta__A_": 7500000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 7500000,
+    "SumRel__Geral__E_": 7500000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "0999",
+    "Programa": "0999 - Reserva de Contingência",
+    "Funcional/Programática": "99.999.0999.0Z00.6497",
+    "SF": 999,
+    "ESF": "F",
+    "RP": 0,
+    "Acao": "0Z00",
+    "Acao_Desc": "0Z00 - Reserva de Contingência - Financeira",
+    "Subt_Desc": "0Z00.6497 - Reserva de Contingência - Recursos provenientes de receitas próprias e vinculadas, inclusive doações e convênios",
+    "SumProposta__A_": 21420576,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 21420576,
+    "SumRel__Geral__E_": 21420576
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "1158",
+    "Programa": "1158 - Enfrentamento da Emergência Climática",
+    "Funcional/Programática": "18.544.1158.21IY.0001",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "21IY",
+    "Acao_Desc": "21IY - Fortalecimento da Segurança Hídrica e da Resiliência dos Recursos Hídricos frente às Mudanças Climáticas",
+    "Subt_Desc": "21IY.0001 - Nacional",
+    "SumProposta__A_": 6740988,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 6740988,
+    "SumRel__Geral__E_": 6740988
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "1158",
+    "Programa": "1158 - Enfrentamento da Emergência Climática",
+    "Funcional/Programática": "18.544.1158.21IY.0001",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 6,
+    "Acao": "21IY",
+    "Acao_Desc": "21IY - Fortalecimento da Segurança Hídrica e da Resiliência dos Recursos Hídricos frente às Mudanças Climáticas",
+    "Subt_Desc": "21IY.0001 - Nacional",
+    "SumProposta__A_": 0,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 1100000,
+    "SumRel__Geral__E_": 1100000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "1158",
+    "Programa": "1158 - Enfrentamento da Emergência Climática",
+    "Funcional/Programática": "18.544.1158.2378.0001",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "2378",
+    "Acao_Desc": "2378 - Operação da Rede Hidrometeorológica e produção de informações hidrológicas",
+    "Subt_Desc": "2378.0001 - Nacional",
+    "SumProposta__A_": 68000000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 68000000,
+    "SumRel__Geral__E_": 68000000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2304",
+    "Programa": "2304 - Ciência, Tecnologia e Inovação para o Desenvolvimento Social",
+    "Funcional/Programática": "19.572.2304.21IZ.0001",
+    "SF": 572,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "21IZ",
+    "Acao_Desc": "21IZ - Pesquisa Aplicada, Desenvolvimento e Inovação em Recursos Hídricos e Saneamento",
+    "Subt_Desc": "21IZ.0001 - Nacional",
+    "SumProposta__A_": 300000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 300000,
+    "SumRel__Geral__E_": 300000
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.125.2321.4926.0001",
+    "SF": 125,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "4926",
+    "Acao_Desc": "4926 - Regulação e Fiscalização dos Usos de Recursos Hídricos, dos Serviços de Irrigação e Adução de Água Bruta e da Segurança de Barragens",
+    "Subt_Desc": "4926.0001 - Nacional",
+    "SumProposta__A_": 9306775,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 9306775,
+    "SumRel__Geral__E_": 9306775
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6024",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6024 - Na Bacia do Rio Paraíba do Sul",
+    "SumProposta__A_": 22377913,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 22377913,
+    "SumRel__Geral__E_": 22377913
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6025",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6025 - Na Bacia do Rio Doce",
+    "SumProposta__A_": 15999631,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 15999631,
+    "SumRel__Geral__E_": 15999631
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6027",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6027 - Na Bacia do Rio São Francisco",
+    "SumProposta__A_": 51180055,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 51180055,
+    "SumRel__Geral__E_": 51180055
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6028",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6028 - Na Bacia do Rio Verde Grande",
+    "SumProposta__A_": 47554,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 47554,
+    "SumRel__Geral__E_": 47554
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6029",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6029 - Na Bacia do Rio Paranaíba",
+    "SumProposta__A_": 15783056,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 15783056,
+    "SumRel__Geral__E_": 15783056
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6030",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6030 - Na Bacia dos Rios Piracicaba, Capivari e Jundiaí",
+    "SumProposta__A_": 22209696,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 22209696,
+    "SumRel__Geral__E_": 22209696
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6046",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6046 - Na Bacia do Rio Grande",
+    "SumProposta__A_": 18157755,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 18157755,
+    "SumRel__Geral__E_": 18157755
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00LX.6047",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 1,
+    "Acao": "00LX",
+    "Acao_Desc": "00LX - Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00LX.6047 - Na Bacia do Rio Piancó-Piranhas-Açu",
+    "SumProposta__A_": 47554,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 47554,
+    "SumRel__Geral__E_": 47554
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6024",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6024 - Na Bacia do Rio Paraíba do Sul",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6025",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6025 - Na Bacia do Rio Doce",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6027",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6027 - Na Bacia do Rio São Francisco",
+    "SumProposta__A_": 10218852,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 10176525,
+    "SumRel__Geral__E_": 10176525
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6028",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6028 - Na Bacia do Rio Verde Grande",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6029",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6029 - Na Bacia do Rio Paranaíba",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6030",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6030 - Na Bacia dos Rios Piracicaba, Capivari e Jundiaí",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6046",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6046 - Na Bacia do Rio Grande",
+    "SumProposta__A_": 50000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 49793,
+    "SumRel__Geral__E_": 49793
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.00YU.6047",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "00YU",
+    "Acao_Desc": "00YU - Apoio para Complementação da Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004)",
+    "Subt_Desc": "00YU.6047 - Na Bacia do Rio Piancó-Piranhas-Açu",
+    "SumProposta__A_": 7981148,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 7948090,
+    "SumRel__Geral__E_": 7948090
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2321",
+    "Programa": "2321 - Recursos Hídricos: Água em Quantidade e Qualidade para sempre",
+    "Funcional/Programática": "18.544.2321.20WI.0001",
+    "SF": 544,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "20WI",
+    "Acao_Desc": "20WI - Implementação da Política Nacional de Recursos Hídricos",
+    "Subt_Desc": "20WI.0001 - Nacional",
+    "SumProposta__A_": 114073459,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 114173459,
+    "SumRel__Geral__E_": 114173459
+  },
+  {
+    "UO": "53210 - Agência Nacional de Águas e Saneamento Básico (ANA)",
+    "Prog_Cod": "2322",
+    "Programa": "2322 - Saneamento Básico",
+    "Funcional/Programática": "18.512.2322.219R.0001",
+    "SF": 512,
+    "ESF": "F",
+    "RP": 2,
+    "Acao": "219R",
+    "Acao_Desc": "219R - Melhoria da Qualidade Regulatória do Setor de Saneamento",
+    "Subt_Desc": "219R.0001 - Nacional",
+    "SumProposta__A_": 7500000,
+    "SumAjustes_Parpré__B_": 0,
+    "SumAcréscimos__C_": 0,
+    "SumCancelamentos__D_": 0,
+    "SumRel__Setorial__E_": 7457472,
+    "SumRel__Geral__E_": 7457472
+  }
+];
+
+    const fmtBRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    const fmtInt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+    const fmtPct = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function fmtCompact(val) {
+      const abs = Math.abs(val);
+      const sign = val < 0 ? '-' : '';
+      if (abs >= 1e9) return `${sign}R$ ${(abs / 1e9).toFixed(2).replace('.', ',')} bi`;
+      if (abs >= 1e6) return `${sign}R$ ${(abs / 1e6).toFixed(2).replace('.', ',')} mi`;
+      if (abs >= 1e3) return `${sign}R$ ${(abs / 1e3).toFixed(1).replace('.', ',')} mil`;
+      return fmtBRL.format(val);
+    }
+
+    function fmtSigned(val) {
+      if (val === 0) return '0';
+      return (val > 0 ? '+' : '') + fmtInt.format(val);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    const state = {
+      activeView: 'setorial',
+      selectedRPs: new Set(),
+      selectedProg: 'ALL',
+      search: '',
+      expanded: new Set()
+    };
+
+    function isGeralView() { return state.activeView === 'geral'; }
+    function getActiveData() { return isGeralView() ? RAW_ANA_GERAL : RAW_ANA_SETORIAL; }
+    function getFinalVal(r) { return isGeralView() ? r.SumRel__Geral__E_ : r.SumRel__Setorial__E_; }
+
+    function syncLabels() {
+      const geral = isGeralView();
+      const banner = document.getElementById('audit-banner-ana');
+      if (geral) {
+        banner.innerHTML = `
+          <span>
+            <strong>UO 53210 — ANA · Relatório Final Consolidado (33 registros / 58 linhas PDF):</strong>
+            Páginas 4246–4249 do Relatório Final. Sem alterações na Relatoria Geral (Acréscimos = R$ 0, Cancelamentos = R$ 0).
+          </span>
+          <span class="mono">Total Rel. Geral: R$ 639.360.239</span>
+        `;
+      } else {
+        banner.innerHTML = `
+          <span>
+            <strong>UO 53210 — ANA · Relatório Setorial PLOA 2027 (33 registros / 58 linhas PDF):</strong>
+            Recorte exclusivo da Agência Nacional de Águas e Saneamento Básico (segregada do painel das 6 UOs do MIDR).
+          </span>
+          <span class="mono">Total Rel. Setorial: R$ 639.360.239</span>
+        `;
+      }
+      document.getElementById('kpi-rel-title').textContent = geral ? 'Relatório Geral (E)' : 'Relatório Setorial (B)';
+      document.getElementById('kpi-delta-label').textContent = geral ? 'Emendas / Variação (E - A)' : 'Emendas / Variação (B - A)';
+      document.getElementById('kpi-share-title').textContent = geral ? 'Participação Líquida (E - A) / E' : 'Participação Líquida (B - A) / B';
+      document.getElementById('chart-prog-title').textContent = geral
+        ? 'Proposta (A) vs. Relatório Geral (E) por Programa'
+        : 'Proposta (A) vs. Relatório Setorial (B) por Programa';
+      document.getElementById('chart-rp-title').textContent = geral
+        ? 'Composição do Relatório Geral por RP'
+        : 'Composição do Relatório Setorial por RP';
+      document.getElementById('th-col-b').textContent = geral ? 'Rel. Geral (E)' : 'Rel. Setorial (B)';
+      document.getElementById('th-col-delta').textContent = geral ? 'Emendas (E - A)' : 'Emendas (B - A)';
+    }
+
+    function populateFilters() {
+      const data = getActiveData();
+      const allRPs = [...new Set(data.map(d => d.RP))].sort((a, b) => a - b);
+      const allProgs = [...new Set(data.map(d => d.Programa))].sort();
+
+      const rpContainer = document.getElementById('rp-pills');
+      rpContainer.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.className = 'pill-btn active';
+      allBtn.textContent = 'Todos';
+      allBtn.onclick = () => { state.selectedRPs.clear(); render(); };
+      rpContainer.appendChild(allBtn);
+
+      allRPs.forEach(rp => {
+        const btn = document.createElement('button');
+        btn.className = 'pill-btn';
+        btn.dataset.rp = rp;
+        btn.textContent = `RP ${rp}`;
+        btn.onclick = () => {
+          if (state.selectedRPs.has(rp)) state.selectedRPs.delete(rp);
+          else state.selectedRPs.add(rp);
+          render();
+        };
+        rpContainer.appendChild(btn);
+      });
+
+      const progSelect = document.getElementById('filter-prog');
+      const prev = state.selectedProg;
+      progSelect.innerHTML = `<option value="ALL">Todos os Programas (${allProgs.length})</option>`;
+      allProgs.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = p;
+        progSelect.appendChild(opt);
+      });
+      state.selectedProg = allProgs.includes(prev) ? prev : 'ALL';
+      progSelect.value = state.selectedProg;
+    }
+
+    function switchView(view) {
+      if (view !== 'setorial' && view !== 'geral') view = 'setorial';
+      state.activeView = view;
+      document.getElementById('tab-setorial').setAttribute('aria-selected', String(view === 'setorial'));
+      document.getElementById('tab-geral').setAttribute('aria-selected', String(view === 'geral'));
+      window.location.hash = view;
+      syncLabels();
+      populateFilters();
+      render();
+    }
+
+    function initListeners() {
+      const progSelect = document.getElementById('filter-prog');
+      progSelect.addEventListener('change', e => {
+        state.selectedProg = e.target.value;
+        render();
+      });
+
+      let timer;
+      const searchInput = document.getElementById('filter-search');
+      const clearBtn = document.getElementById('clear-search');
+      searchInput.addEventListener('input', e => {
+        clearTimeout(timer);
+        clearBtn.classList.toggle('visible', e.target.value.length > 0);
+        timer = setTimeout(() => {
+          state.search = e.target.value.trim().toLowerCase();
+          render();
+        }, 150);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.search = '';
+        clearBtn.classList.remove('visible');
+        render();
+      });
+
+      document.getElementById('btn-clear-filters').addEventListener('click', () => {
+        state.selectedRPs.clear();
+        state.selectedProg = 'ALL';
+        state.search = '';
+        progSelect.value = 'ALL';
+        searchInput.value = '';
+        clearBtn.classList.remove('visible');
+        render();
+      });
+
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const rows = getFilteredRows();
+        if (!rows.length) return;
+        const valCol = isGeralView() ? 'SumRel__Geral__E_' : 'SumRel__Setorial__E_';
+        const cols = ['UO', 'Programa', 'Funcional/Programática', 'SF', 'ESF', 'RP', 'Acao_Desc', 'Subt_Desc', 'SumProposta__A_', valCol];
+        const lines = rows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(';'));
+        const csv = '\uFEFF' + [cols.join(';'), ...lines].join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = isGeralView() ? 'ana_53210_relatorio_geral.csv' : 'ana_53210_relatorio_setorial.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    function getFilteredRows() {
+      return getActiveData().filter(d => {
+        if (state.selectedRPs.size > 0 && !state.selectedRPs.has(d.RP)) return false;
+        if (state.selectedProg !== 'ALL' && d.Programa !== state.selectedProg) return false;
+        if (state.search) {
+          const hay = `${d.Programa} ${d.Acao_Desc} ${d.Subt_Desc} ${d['Funcional/Programática']}`.toLowerCase();
+          if (!hay.includes(state.search)) return false;
+        }
+        return true;
+      });
+    }
+
+    let chartProg = null;
+    let chartRP = null;
+
+    function render() {
+      const data = getActiveData();
+      document.querySelectorAll('#rp-pills .pill-btn').forEach(p => {
+        p.classList.toggle('active', !p.dataset.rp ? state.selectedRPs.size === 0 : state.selectedRPs.has(Number(p.dataset.rp)));
+      });
+
+      const hasFilter = state.selectedRPs.size > 0 || state.selectedProg !== 'ALL' || state.search !== '';
+      document.getElementById('btn-clear-filters').disabled = !hasFilter;
+      document.getElementById('chart-filter-badge').style.display = state.selectedProg !== 'ALL' ? 'inline-flex' : 'none';
+
+      const rows = getFilteredRows();
+      document.getElementById('count-ana').textContent = `${rows.length} de ${data.length} registros`;
+
+      const sumA = rows.reduce((s, r) => s + r.SumProposta__A_, 0);
+      const sumB = rows.reduce((s, r) => s + getFinalVal(r), 0);
+      const sumD = sumB - sumA;
+      const pctDelta = sumA !== 0 ? (sumD / sumA) * 100 : 0;
+      const share = sumB !== 0 ? (sumD / sumB) * 100 : 0;
+      const uniqueAcoes = new Set(rows.map(r => r.Acao)).size;
+
+      document.getElementById('kpi-proposta').textContent = fmtCompact(sumA);
+      document.getElementById('kpi-proposta-exact').textContent = fmtBRL.format(sumA);
+      document.getElementById('kpi-rel').textContent = fmtCompact(sumB);
+      document.getElementById('kpi-rel-exact').textContent = fmtBRL.format(sumB);
+
+      const deltaEl = document.getElementById('kpi-delta');
+      const deltaCard = document.getElementById('kpi-delta-card');
+      deltaEl.textContent = (sumD >= 0 ? '+' : '') + fmtCompact(sumD);
+      deltaEl.className = `kpi-value tabular ${sumD >= 0 ? 'pos' : 'neg'}`;
+      deltaCard.className = `kpi-card ${sumD >= 0 ? 'pos' : 'neg'}`;
+      document.getElementById('kpi-delta-sub').innerHTML =
+        `${fmtBRL.format(sumD)} <span class="badge ${sumD >= 0 ? 'badge-pos' : 'badge-neg'}">${sumD >= 0 ? '+' : ''}${fmtPct.format(pctDelta)}%</span>`;
+
+      document.getElementById('kpi-share').textContent = `${fmtPct.format(share)}%`;
+      document.getElementById('kpi-acoes-count').textContent = `${uniqueAcoes} ações orçamentárias filtradas`;
+
+      renderCharts(rows);
+      renderMatrix(rows);
+    }
+
+    function renderCharts(rows) {
+      const byProg = {};
+      rows.forEach(r => {
+        if (!byProg[r.Programa]) byProg[r.Programa] = { a: 0, b: 0 };
+        byProg[r.Programa].a += r.SumProposta__A_;
+        byProg[r.Programa].b += getFinalVal(r);
+      });
+      const progKeys = Object.keys(byProg).sort();
+      const progShort = progKeys.map(k => k.length > 34 ? k.slice(0, 32) + '…' : k);
+
+      if (chartProg) chartProg.destroy();
+      chartProg = new Chart(document.getElementById('chart-prog'), {
+        type: 'bar',
+        data: {
+          labels: progShort,
+          datasets: [
+            { label: 'Proposta (A) R$ mi', data: progKeys.map(k => byProg[k].a / 1e6), backgroundColor: '#1351B4', borderRadius: 4 },
+            { label: `${isGeralView() ? 'Rel. Geral (E)' : 'Rel. Setorial (B)'} R$ mi`, data: progKeys.map(k => byProg[k].b / 1e6), backgroundColor: isGeralView() ? '#0B3C6D' : '#0E7490', borderRadius: 4 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const clicked = progKeys[elements[0].index];
+              state.selectedProg = state.selectedProg === clicked ? 'ALL' : clicked;
+              document.getElementById('filter-prog').value = state.selectedProg;
+              render();
+            }
+          },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: R$ ${fmtPct.format(ctx.raw)} mi` } }
+          },
+          scales: {
+            x: { ticks: { callback: v => `R$ ${fmtInt.format(v)} mi`, font: { size: 10 } } },
+            y: { ticks: { font: { size: 10, weight: '600' } } }
+          }
+        }
+      });
+
+      const rpNames = { 0: 'RP 0 - Financeiro', 1: 'RP 1 - Obrigatória', 2: 'RP 2 - Discricionária', 6: 'RP 6 - Emendas Indiv.' };
+      const byRP = {};
+      rows.forEach(r => { byRP[r.RP] = (byRP[r.RP] || 0) + getFinalVal(r); });
+      const rpKeys = Object.keys(byRP).sort((a, b) => a - b);
+      const rpColors = ['#64748B', '#334155', '#1351B4', '#16A34A'];
+
+      if (chartRP) chartRP.destroy();
+      chartRP = new Chart(document.getElementById('chart-rp'), {
+        type: 'doughnut',
+        data: {
+          labels: rpKeys.map(k => rpNames[k] || `RP ${k}`),
+          datasets: [{ data: rpKeys.map(k => byRP[k]), backgroundColor: rpKeys.map((_, i) => rpColors[i % rpColors.length]), borderWidth: 2, borderColor: '#FFFFFF' }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => `${ctx.label}: ${fmtBRL.format(ctx.raw)}` } }
+          }
+        }
+      });
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const idx = safe.toLowerCase().indexOf(query.toLowerCase());
+      if (idx === -1) return safe;
+      return safe.slice(0, idx) + '<mark>' + safe.slice(idx, idx + query.length) + '</mark>' + safe.slice(idx + query.length);
+    }
+
+    function renderMatrix(rows) {
+      const tbody = document.getElementById('tbody-ana');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state">Nenhum registro encontrado para os filtros selecionados.</div></td></tr>`;
+        return;
+      }
+
+      const tree = {};
+      rows.forEach(r => {
+        const k0 = r.Programa;
+        const k1 = r.Acao_Desc;
+        const k2 = r.Subt_Desc;
+        const k3 = `RP ${r.RP}`;
+        const valB = getFinalVal(r);
+
+        if (!tree[k0]) tree[k0] = { a: 0, b: 0, children: {} };
+        tree[k0].a += r.SumProposta__A_; tree[k0].b += valB;
+
+        const n1 = tree[k0].children;
+        if (!n1[k1]) n1[k1] = { a: 0, b: 0, children: {} };
+        n1[k1].a += r.SumProposta__A_; n1[k1].b += valB;
+
+        const n2 = n1[k1].children;
+        if (!n2[k2]) n2[k2] = { a: 0, b: 0, children: {} };
+        n2[k2].a += r.SumProposta__A_; n2[k2].b += valB;
+
+        const n3 = n2[k2].children;
+        if (!n3[k3]) n3[k3] = { a: 0, b: 0 };
+        n3[k3].a += r.SumProposta__A_; n3[k3].b += valB;
+      });
+
+      const autoExpand = state.search.length > 0;
+      const html = [];
+      let grandA = 0, grandB = 0;
+      const lvlLabels = ['Prog', 'Ação', 'Subt', 'RP'];
+
+      function renderNode(label, node, depth, path) {
+        const hasChildren = node.children && Object.keys(node.children).length > 0;
+        const isOpen = autoExpand || state.expanded.has(path);
+        const delta = node.b - node.a;
+        const pct = node.a !== 0 ? (delta / node.a) * 100 : (node.b > 0 ? 100 : 0);
+        const deltaCls = delta > 0 ? 'color:var(--delta-pos);font-weight:600;' : (delta < 0 ? 'color:var(--delta-neg);font-weight:600;' : 'color:var(--text-muted);');
+
+        html.push(`<tr class="lvl-${depth}">
+          <td>
+            <div class="tree-cell" style="padding-left:${depth * 18}px;">
+              ${hasChildren
+                ? `<button class="chev-btn" onclick="toggleNode('${encodeURIComponent(path)}')">${isOpen ? '▼' : '▶'}</button>`
+                : `<span class="chev-spacer"></span>`}
+              <span class="lvl-tag t${depth}">${lvlLabels[depth]}</span>
+              <span>${highlightText(label, state.search)}</span>
+            </div>
+          </td>
+          <td class="tabular">${fmtInt.format(node.a)}</td>
+          <td class="tabular">${fmtInt.format(node.b)}</td>
+          <td class="tabular" style="${deltaCls}">${fmtSigned(delta)}</td>
+          <td class="tabular" style="${deltaCls}">${fmtPct.format(pct)}%</td>
+        </tr>`);
+
+        if (hasChildren && isOpen) {
+          Object.keys(node.children).sort().forEach(childKey => {
+            renderNode(childKey, node.children[childKey], depth + 1, `${path}||${childKey}`);
+          });
+        }
+      }
+
+      Object.keys(tree).sort().forEach(k0 => {
+        grandA += tree[k0].a;
+        grandB += tree[k0].b;
+        renderNode(k0, tree[k0], 0, k0);
+      });
+
+      const grandD = grandB - grandA;
+      const grandPct = grandA !== 0 ? (grandD / grandA) * 100 : 0;
+      html.push(`<tr class="total-row">
+        <td>TOTAL GERAL (UO 53210 — ANA)</td>
+        <td class="tabular">${fmtInt.format(grandA)}</td>
+        <td class="tabular">${fmtInt.format(grandB)}</td>
+        <td class="tabular">${fmtSigned(grandD)}</td>
+        <td class="tabular">${fmtPct.format(grandPct)}%</td>
+      </tr>`);
+
+      tbody.innerHTML = html.join('');
+    }
+
+    function toggleNode(encodedPath) {
+      const p = decodeURIComponent(encodedPath);
+      if (state.expanded.has(p)) state.expanded.delete(p);
+      else state.expanded.add(p);
+      renderMatrix(getFilteredRows());
+    }
+
+    function expandAllMatrix(maxDepth) {
+      state.expanded.clear();
+      if (maxDepth > 0) {
+        getFilteredRows().forEach(r => {
+          const p0 = r.Programa;
+          const p1 = `${p0}||${r.Acao_Desc}`;
+          const p2 = `${p1}||${r.Subt_Desc}`;
+          if (maxDepth >= 1) state.expanded.add(p0);
+          if (maxDepth >= 2) state.expanded.add(p1);
+          if (maxDepth >= 3) state.expanded.add(p2);
+        });
+      }
+      renderMatrix(getFilteredRows());
+    }
+
+    initListeners();
+    const initialHash = window.location.hash.replace('#', '');
+    switchView(initialHash === 'geral' ? 'geral' : 'setorial');
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash.replace('#', '');
+      if (h === 'setorial' || h === 'geral') switchView(h);
+    });
+  </script>
+</body>
+</html>
