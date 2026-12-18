@@ -832,6 +832,9 @@
         <button class="tab-btn" id="tab-geral" role="tab" aria-selected="false" onclick="switchView('geral')">
           🏛️ Relatório Geral
         </button>
+        <button class="tab-btn" id="tab-comparativo" role="tab" aria-selected="false" onclick="switchView('comparativo')">
+          📈 Comparativo (3 Momentos)
+        </button>
         <div class="nav-divider"></div>
         <a class="info-link" href="../index.html">
           ← Painel MIDR
@@ -954,6 +957,91 @@
               </tr>
             </thead>
             <tbody id="tbody-ana"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-comparativo" class="view-section" aria-labelledby="tab-comparativo">
+      <div class="audit-banner">
+        <span>
+          <strong>UO 53210 — ANA · Comparativo dos 3 Momentos Orçamentários:</strong>
+          Evolução por Programa entre <strong>Proposta PLOA 2027 (A)</strong>, <strong>Relatório Setorial (B)</strong> e <strong>Relatório Geral (E)</strong>.
+        </span>
+        <span class="mono">A: R$ 638,40 mi → B: R$ 639,36 mi → E: R$ 639,36 mi</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">1. Proposta PLOA 2027 (A)</div>
+          <div class="kpi-value tabular" id="cmp-kpi-a">—</div>
+          <div class="kpi-sub tabular" id="cmp-kpi-a-exact">—</div>
+        </div>
+        <div class="kpi-card accent">
+          <div class="kpi-title">2. Relatório Setorial (B)</div>
+          <div class="kpi-value tabular" id="cmp-kpi-b">—</div>
+          <div class="kpi-sub tabular" id="cmp-kpi-b-exact">—</div>
+        </div>
+        <div class="kpi-card" style="border-top: 3px solid var(--brand-primary);">
+          <div class="kpi-title">3. Relatório Geral (E)</div>
+          <div class="kpi-value tabular" id="cmp-kpi-e">—</div>
+          <div class="kpi-sub tabular" id="cmp-kpi-e-exact">—</div>
+        </div>
+        <div class="kpi-card pos">
+          <div class="kpi-title">Variação Acumulada (E - A)</div>
+          <div class="kpi-value tabular pos" id="cmp-kpi-delta">—</div>
+          <div class="kpi-sub tabular" id="cmp-kpi-delta-sub">—</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Evolução por Programa nos 3 Momentos (R$ mi)</div>
+              <div class="card-sub">Comparativo Proposta (A) × Rel. Setorial (B) × Rel. Geral (E)</div>
+            </div>
+          </div>
+          <div class="chart-box" style="height: 340px;">
+            <canvas id="chart-cmp-prog"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Trajetória Global da ANA — UO 53210 (3 Momentos)</div>
+              <div class="card-sub">Totais consolidados (R$ mi) nos 3 estágios legislativos</div>
+            </div>
+          </div>
+          <div class="chart-box" style="height: 340px;">
+            <canvas id="chart-cmp-total"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="matrix-toolbar">
+          <div>
+            <div class="card-title">Quadro Numérico Comparativo por Programa — UO 53210 (3 Momentos)</div>
+            <div class="card-sub">Valores em R$ 1,00 · Setorial (B - A), Relatoria Geral (E - B) e Acumulado (E - A)</div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Programa Orçamentário</th>
+                <th>Proposta (A)</th>
+                <th>Rel. Setorial (B)</th>
+                <th>Δ Setorial (B-A)</th>
+                <th>Rel. Geral (E)</th>
+                <th>Δ Geral (E-B)</th>
+                <th>Δ Total (E-A)</th>
+                <th>% Δ (E/A)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-cmp-prog"></tbody>
           </table>
         </div>
       </div>
@@ -2265,14 +2353,27 @@
     }
 
     function switchView(view) {
-      if (view !== 'setorial' && view !== 'geral') view = 'setorial';
+      const valid = ['setorial', 'geral', 'comparativo'];
+      if (!valid.includes(view)) view = 'setorial';
       state.activeView = view;
-      document.getElementById('tab-setorial').setAttribute('aria-selected', String(view === 'setorial'));
-      document.getElementById('tab-geral').setAttribute('aria-selected', String(view === 'geral'));
+
+      const isComp = view === 'comparativo';
+      document.getElementById('view-consolidado').classList.toggle('active', !isComp);
+      document.getElementById('view-comparativo').classList.toggle('active', isComp);
+
+      valid.forEach(v => {
+        const btn = document.getElementById(`tab-${v}`);
+        if (btn) btn.setAttribute('aria-selected', String(v === view));
+      });
       window.location.hash = view;
-      syncLabels();
-      populateFilters();
-      render();
+
+      if (isComp) {
+        renderComparativo();
+      } else {
+        syncLabels();
+        populateFilters();
+        render();
+      }
     }
 
     function initListeners() {
@@ -2566,12 +2667,126 @@
       renderMatrix(getFilteredRows());
     }
 
+
+    let chartCmpProg = null;
+    let chartCmpTotal = null;
+
+    function renderComparativo() {
+      const data = RAW_ANA_GERAL;
+      const totA = data.reduce((s, r) => s + r.SumProposta__A_, 0);
+      const totB = data.reduce((s, r) => s + r.SumRel__Setorial__E_, 0);
+      const totE = data.reduce((s, r) => s + r.SumRel__Geral__E_, 0);
+      const totDelta = totE - totA;
+      const pctDelta = totA ? (totDelta / totA) * 100 : 0;
+
+      document.getElementById('cmp-kpi-a').textContent = fmtCompact(totA);
+      document.getElementById('cmp-kpi-a-exact').textContent = fmtBRL.format(totA);
+      document.getElementById('cmp-kpi-b').textContent = fmtCompact(totB);
+      document.getElementById('cmp-kpi-b-exact').textContent = `${fmtBRL.format(totB)} (+${fmtCompact(totB - totA)} vs A)`;
+      document.getElementById('cmp-kpi-e').textContent = fmtCompact(totE);
+      document.getElementById('cmp-kpi-e-exact').textContent = `${fmtBRL.format(totE)} (Δ Geral vs B: R$ 0)`;
+      document.getElementById('cmp-kpi-delta').textContent = '+' + fmtCompact(totDelta);
+      document.getElementById('cmp-kpi-delta-sub').innerHTML =
+        `${fmtBRL.format(totDelta)} <span class="badge badge-pos">+${fmtPct.format(pctDelta)}%</span>`;
+
+      const byProg = {};
+      data.forEach(r => {
+        if (!byProg[r.Programa]) byProg[r.Programa] = { a: 0, b: 0, e: 0 };
+        byProg[r.Programa].a += r.SumProposta__A_;
+        byProg[r.Programa].b += r.SumRel__Setorial__E_;
+        byProg[r.Programa].e += r.SumRel__Geral__E_;
+      });
+      const progKeys = Object.keys(byProg).sort();
+      const progShort = progKeys.map(k => k.length > 34 ? k.slice(0, 32) + '…' : k);
+
+      if (chartCmpProg) chartCmpProg.destroy();
+      chartCmpProg = new Chart(document.getElementById('chart-cmp-prog'), {
+        type: 'bar',
+        data: {
+          labels: progShort,
+          datasets: [
+            { label: 'Proposta (A) R$ mi', data: progKeys.map(k => byProg[k].a / 1e6), backgroundColor: '#1351B4', borderRadius: 3 },
+            { label: 'Rel. Setorial (B) R$ mi', data: progKeys.map(k => byProg[k].b / 1e6), backgroundColor: '#0E7490', borderRadius: 3 },
+            { label: 'Rel. Geral (E) R$ mi', data: progKeys.map(k => byProg[k].e / 1e6), backgroundColor: '#0B3C6D', borderRadius: 3 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: R$ ${fmtPct.format(ctx.raw)} mi` } }
+          },
+          scales: {
+            x: { ticks: { callback: v => `R$ ${fmtInt.format(v)} mi`, font: { size: 10 } } },
+            y: { ticks: { font: { size: 10, weight: '600' } } }
+          }
+        }
+      });
+
+      if (chartCmpTotal) chartCmpTotal.destroy();
+      chartCmpTotal = new Chart(document.getElementById('chart-cmp-total'), {
+        type: 'bar',
+        data: {
+          labels: ['1. Proposta (A)', '2. Rel. Setorial (B)', '3. Rel. Geral (E)'],
+          datasets: [{
+            label: 'Total ANA (R$ mi)',
+            data: [totA / 1e6, totB / 1e6, totE / 1e6],
+            backgroundColor: ['#1351B4', '#0E7490', '#0B3C6D'],
+            borderRadius: 6,
+            barThickness: 54
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => `R$ ${fmtPct.format(ctx.raw)} mi` } }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { callback: v => `R$ ${fmtInt.format(v)} mi` } }
+          }
+        }
+      });
+
+      const tbody = document.getElementById('tbody-cmp-prog');
+      const rowsHtml = progKeys.map(k => {
+        const { a, b, e } = byProg[k];
+        const dBA = b - a, dEB = e - b, dEA = e - a;
+        const pct = a ? (dEA / a) * 100 : 0;
+        const cls = v => v > 0 ? 'color:var(--delta-pos);font-weight:600;' : (v < 0 ? 'color:var(--delta-neg);font-weight:600;' : 'color:var(--text-muted);');
+        return `<tr>
+          <td><strong>${escapeHtml(k)}</strong></td>
+          <td class="tabular">${fmtInt.format(a)}</td>
+          <td class="tabular">${fmtInt.format(b)}</td>
+          <td class="tabular" style="${cls(dBA)}">${fmtSigned(dBA)}</td>
+          <td class="tabular"><strong>${fmtInt.format(e)}</strong></td>
+          <td class="tabular" style="${cls(dEB)}">${fmtSigned(dEB)}</td>
+          <td class="tabular" style="${cls(dEA)}">${fmtSigned(dEA)}</td>
+          <td class="tabular" style="${cls(dEA)}">${fmtPct.format(pct)}%</td>
+        </tr>`;
+      });
+      rowsHtml.push(`<tr class="total-row">
+        <td>TOTAL GERAL (UO 53210 — ANA)</td>
+        <td class="tabular">${fmtInt.format(totA)}</td>
+        <td class="tabular">${fmtInt.format(totB)}</td>
+        <td class="tabular">${fmtSigned(totB - totA)}</td>
+        <td class="tabular">${fmtInt.format(totE)}</td>
+        <td class="tabular">${fmtSigned(totE - totB)}</td>
+        <td class="tabular">${fmtSigned(totDelta)}</td>
+        <td class="tabular">${fmtPct.format(pctDelta)}%</td>
+      </tr>`);
+      tbody.innerHTML = rowsHtml.join('');
+    }
+
     initListeners();
     const initialHash = window.location.hash.replace('#', '');
-    switchView(initialHash === 'geral' ? 'geral' : 'setorial');
+    switchView(['setorial', 'geral', 'comparativo'].includes(initialHash) ? initialHash : 'setorial');
     window.addEventListener('hashchange', () => {
       const h = window.location.hash.replace('#', '');
-      if (h === 'setorial' || h === 'geral') switchView(h);
+      if (['setorial', 'geral', 'comparativo'].includes(h)) switchView(h);
     });
   </script>
 </body>
