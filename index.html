@@ -838,6 +838,9 @@
         <button class="tab-btn" id="tab-irrigacao-geral" role="tab" aria-selected="false" onclick="switchView('irrigacao-geral')">
           🌊 Irrigação Geral
         </button>
+        <button class="tab-btn" id="tab-comparativo" role="tab" aria-selected="false" onclick="switchView('comparativo')">
+          📈 Comparativo (3 Momentos)
+        </button>
         <div class="nav-divider"></div>
         <a class="info-link" href="infografico.html">
           🧩 Infográfico &amp; Agentes ↗
@@ -1102,6 +1105,209 @@
               </tr>
             </thead>
             <tbody id="tbody-irrigacao"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TELA 5: COMPARATIVO 3 MOMENTOS ==================== -->
+    <section id="view-comparativo" class="view-section" aria-labelledby="tab-comparativo">
+      <div class="audit-banner">
+        <span>
+          <strong>Comparativo dos 3 Momentos Orçamentários (6 UOs — sem ANA):</strong>
+          Evolução de cada unidade e da Irrigação (SF=607) entre <strong>Proposta PLOA 2027 (A)</strong>, <strong>Relatório Setorial (B)</strong> e <strong>Relatório Geral (E)</strong>.
+        </span>
+        <span class="mono">A: R$ 6,47 bi → B: R$ 8,85 bi → E: R$ 12,20 bi</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">1. Proposta PLOA 2027 (A)</div>
+          <div class="kpi-value tabular" id="cmp-kpi-a">—</div>
+          <div class="kpi-sub tabular" id="cmp-kpi-a-exact">—</div>
+        </div>
+        <div class="kpi-card accent">
+          <div class="kpi-title">2. Relatório Setorial (B)</div>
+          <div class="kpi-value tabular" id="cmp-kpi-b">—</div>
+          <div class="kpi-sub tabular" id="cmp-kpi-b-exact">—</div>
+        </div>
+        <div class="kpi-card" style="border-top: 3px solid var(--brand-primary);">
+          <div class="kpi-title">3. Relatório Geral (E)</div>
+          <div class="kpi-value tabular" id="cmp-kpi-e">—</div>
+          <div class="kpi-sub tabular" id="cmp-kpi-e-exact">—</div>
+        </div>
+        <div class="kpi-card pos">
+          <div class="kpi-title">Variação Acumulada (E - A)</div>
+          <div class="kpi-value tabular pos" id="cmp-kpi-delta">—</div>
+          <div class="kpi-sub tabular" id="cmp-kpi-delta-sub">—</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Evolução por Unidade nos 3 Momentos (R$ mi)</div>
+              <div class="card-sub">Comparativo Proposta (A) × Rel. Setorial (B) × Rel. Geral (E)</div>
+            </div>
+          </div>
+          <div class="chart-box" style="height: 340px;">
+            <canvas id="chart-cmp-uo"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Trajetória Global do MIDR (3 Momentos)</div>
+              <div class="card-sub">Totais consolidados (R$ bi) e ganhos líquidos por etapa</div>
+            </div>
+          </div>
+          <div class="chart-box" style="height: 340px;">
+            <canvas id="chart-cmp-total"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.25rem;">
+        <div class="matrix-toolbar">
+          <div>
+            <div class="card-title">Quadro Numérico Comparativo por Unidade — 3 Momentos</div>
+            <div class="card-sub">Valores em R$ 1,00 · Setorial (B - A), Relatoria Geral (E - B) e Acumulado (E - A)</div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Unidade / Secretaria</th>
+                <th>Proposta (A)</th>
+                <th>Rel. Setorial (B)</th>
+                <th>Δ Setorial (B-A)</th>
+                <th>Rel. Geral (E)</th>
+                <th>Δ Geral (E-B)</th>
+                <th>Δ Total (E-A)</th>
+                <th>% Δ (E/A)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-cmp-uo"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Comparativo Irrigação 3 Momentos -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin: 1.5rem 0 0.9rem;">
+        <div class="scope-pill">
+          💧 Comparativo de Irrigação (SF=607 · ADCT Art. 42) nos 3 Momentos
+        </div>
+      </div>
+
+      <div class="adct-grid">
+        <div class="adct-card ok">
+          <div class="adct-top">
+            <div>
+              <div class="adct-region">Região Nordeste — Trajetória nos 3 Momentos</div>
+              <div class="adct-rule">Mínimo Constitucional (ADCT, Art. 42, II): <strong>50,00%</strong></div>
+            </div>
+            <span class="badge badge-pos">✓ Conforme nos 3 momentos</span>
+          </div>
+          <div class="adct-compare" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="adct-box">
+              <div class="adct-box-label">Proposta (A)</div>
+              <div class="adct-box-pct tabular" id="cmp-ne-pct-a">—</div>
+              <div class="adct-box-val tabular" id="cmp-ne-val-a">—</div>
+            </div>
+            <div class="adct-box">
+              <div class="adct-box-label">Rel. Setorial (B)</div>
+              <div class="adct-box-pct tabular" id="cmp-ne-pct-b">—</div>
+              <div class="adct-box-val tabular" id="cmp-ne-val-b">—</div>
+            </div>
+            <div class="adct-box">
+              <div class="adct-box-label">Rel. Geral (E)</div>
+              <div class="adct-box-pct tabular" id="cmp-ne-pct-e">—</div>
+              <div class="adct-box-val tabular" id="cmp-ne-val-e">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="adct-card alert">
+          <div class="adct-top">
+            <div>
+              <div class="adct-region">Região Centro-Oeste — Trajetória nos 3 Momentos</div>
+              <div class="adct-rule">Mínimo Constitucional (ADCT, Art. 42, I): <strong>20,00%</strong></div>
+            </div>
+            <span class="badge badge-neg">⚠ Caiu abaixo de 20%</span>
+          </div>
+          <div class="adct-compare" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="adct-box">
+              <div class="adct-box-label">Proposta (A)</div>
+              <div class="adct-box-pct tabular" style="color:var(--delta-pos);" id="cmp-co-pct-a">—</div>
+              <div class="adct-box-val tabular" id="cmp-co-val-a">—</div>
+            </div>
+            <div class="adct-box">
+              <div class="adct-box-label">Rel. Setorial (B)</div>
+              <div class="adct-box-pct tabular" style="color:var(--delta-neg);" id="cmp-co-pct-b">—</div>
+              <div class="adct-box-val tabular" id="cmp-co-val-b">—</div>
+            </div>
+            <div class="adct-box">
+              <div class="adct-box-label">Rel. Geral (E)</div>
+              <div class="adct-box-pct tabular" style="color:var(--delta-neg);" id="cmp-co-pct-e">—</div>
+              <div class="adct-box-val tabular" id="cmp-co-val-e">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Irrigação (SF=607): Participação Regional (%) nos 3 Momentos</div>
+              <div class="card-sub">Comparativo percentual Proposta (A) × Rel. Setorial (B) × Rel. Geral (E)</div>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-cmp-irrig-pct"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Irrigação (SF=607): Valores Absolutos (R$ mi) nos 3 Momentos</div>
+              <div class="card-sub">Evolução financeira por região entre Proposta, Setorial e Geral</div>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-cmp-irrig-val"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="matrix-toolbar">
+          <div>
+            <div class="card-title">Quadro Numérico Comparativo de Irrigação (SF = 607) — 3 Momentos</div>
+            <div class="card-sub">Valores em R$ 1,00 e participação percentual por região</div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Região (SF = 607)</th>
+                <th>Proposta (A)</th>
+                <th>% A</th>
+                <th>Rel. Setorial (B)</th>
+                <th>% B</th>
+                <th>Rel. Geral (E)</th>
+                <th>% E</th>
+                <th>Δ (B - A)</th>
+                <th>Δ (E - B)</th>
+                <th>Δ Total (E - A)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-cmp-irrig"></tbody>
           </table>
         </div>
       </div>
@@ -16929,13 +17135,14 @@
     }
 
     function switchView(view) {
-      const valid = ['setorial', 'geral', 'irrigacao-setorial', 'irrigacao-geral'];
+      const valid = ['setorial', 'geral', 'irrigacao-setorial', 'irrigacao-geral', 'comparativo'];
       if (!valid.includes(view)) view = 'setorial';
       state.activeView = view;
 
       const isIrrig = view.startsWith('irrigacao');
+      const isComp = view === 'comparativo';
       document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-      document.getElementById(isIrrig ? 'view-irrigacao' : 'view-consolidado').classList.add('active');
+      document.getElementById(isComp ? 'view-comparativo' : (isIrrig ? 'view-irrigacao' : 'view-consolidado')).classList.add('active');
 
       valid.forEach(v => {
         const btn = document.getElementById(`tab-${v}`);
@@ -16944,7 +17151,9 @@
 
       window.location.hash = view;
 
-      if (isIrrig) {
+      if (isComp) {
+        renderComparativo();
+      } else if (isIrrig) {
         renderIrrigacao();
       } else {
         syncConsolidadoLabels();
@@ -17566,10 +17775,233 @@
       URL.revokeObjectURL(url);
     }
 
+
+    let chartCmpUO = null;
+    let chartCmpTotal = null;
+    let chartCmpIrrigPct = null;
+    let chartCmpIrrigVal = null;
+
+    function renderComparativo() {
+      const data = RAW_DATA_GERAL;
+      const totA = data.reduce((s, r) => s + r.SumProposta__A_, 0);
+      const totB = data.reduce((s, r) => s + r.SumRel__Setorial__B_, 0);
+      const totE = data.reduce((s, r) => s + r.SumRel__Geral__E_, 0);
+      const totDelta = totE - totA;
+      const pctDelta = totA ? (totDelta / totA) * 100 : 0;
+
+      document.getElementById('cmp-kpi-a').textContent = fmtCompact(totA);
+      document.getElementById('cmp-kpi-a-exact').textContent = fmtBRL.format(totA);
+      document.getElementById('cmp-kpi-b').textContent = fmtCompact(totB);
+      document.getElementById('cmp-kpi-b-exact').textContent = `${fmtBRL.format(totB)} (+${fmtCompact(totB - totA)} vs A)`;
+      document.getElementById('cmp-kpi-e').textContent = fmtCompact(totE);
+      document.getElementById('cmp-kpi-e-exact').textContent = `${fmtBRL.format(totE)} (+${fmtCompact(totE - totB)} vs B)`;
+      document.getElementById('cmp-kpi-delta').textContent = '+' + fmtCompact(totDelta);
+      document.getElementById('cmp-kpi-delta-sub').innerHTML =
+        `${fmtBRL.format(totDelta)} <span class="badge badge-pos">+${fmtPct.format(pctDelta)}%</span>`;
+
+      // Group by Unid_Orc
+      const byUO = {};
+      data.forEach(r => {
+        if (!byUO[r.Unid_Orc]) byUO[r.Unid_Orc] = { a: 0, b: 0, e: 0 };
+        byUO[r.Unid_Orc].a += r.SumProposta__A_;
+        byUO[r.Unid_Orc].b += r.SumRel__Setorial__B_;
+        byUO[r.Unid_Orc].e += r.SumRel__Geral__E_;
+      });
+      const uoKeys = Object.keys(byUO).sort();
+
+      if (chartCmpUO) chartCmpUO.destroy();
+      chartCmpUO = new Chart(document.getElementById('chart-cmp-uo'), {
+        type: 'bar',
+        data: {
+          labels: uoKeys,
+          datasets: [
+            { label: 'Proposta (A) R$ mi', data: uoKeys.map(k => byUO[k].a / 1e6), backgroundColor: '#1351B4', borderRadius: 3 },
+            { label: 'Rel. Setorial (B) R$ mi', data: uoKeys.map(k => byUO[k].b / 1e6), backgroundColor: '#0E7490', borderRadius: 3 },
+            { label: 'Rel. Geral (E) R$ mi', data: uoKeys.map(k => byUO[k].e / 1e6), backgroundColor: '#0B3C6D', borderRadius: 3 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: R$ ${fmtPct.format(ctx.raw)} mi` } }
+          },
+          scales: {
+            x: { ticks: { callback: v => `R$ ${fmtInt.format(v)} mi`, font: { size: 10 } } },
+            y: { ticks: { font: { size: 11, weight: '600' } } }
+          }
+        }
+      });
+
+      if (chartCmpTotal) chartCmpTotal.destroy();
+      chartCmpTotal = new Chart(document.getElementById('chart-cmp-total'), {
+        type: 'bar',
+        data: {
+          labels: ['1. Proposta (A)', '2. Rel. Setorial (B)', '3. Rel. Geral (E)'],
+          datasets: [{
+            label: 'Total MIDR (R$ bi)',
+            data: [totA / 1e9, totB / 1e9, totE / 1e9],
+            backgroundColor: ['#1351B4', '#0E7490', '#0B3C6D'],
+            borderRadius: 6,
+            barThickness: 54
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => `R$ ${fmtPct.format(ctx.raw)} bi` } }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { callback: v => `R$ ${v} bi` } }
+          }
+        }
+      });
+
+      // Table by UO
+      const tbodyUO = document.getElementById('tbody-cmp-uo');
+      const rowsHtml = uoKeys.map(k => {
+        const { a, b, e } = byUO[k];
+        const dBA = b - a, dEB = e - b, dEA = e - a;
+        const pct = a ? (dEA / a) * 100 : 0;
+        const cls = v => v > 0 ? 'color:var(--delta-pos);font-weight:600;' : (v < 0 ? 'color:var(--delta-neg);font-weight:600;' : 'color:var(--text-muted);');
+        return `<tr>
+          <td><strong>${escapeHtml(k)}</strong></td>
+          <td class="tabular">${fmtInt.format(a)}</td>
+          <td class="tabular">${fmtInt.format(b)}</td>
+          <td class="tabular" style="${cls(dBA)}">${fmtSigned(dBA)}</td>
+          <td class="tabular"><strong>${fmtInt.format(e)}</strong></td>
+          <td class="tabular" style="${cls(dEB)}">${fmtSigned(dEB)}</td>
+          <td class="tabular" style="${cls(dEA)}">${fmtSigned(dEA)}</td>
+          <td class="tabular" style="${cls(dEA)}">${fmtPct.format(pct)}%</td>
+        </tr>`;
+      });
+      const totPct = totA ? (totDelta / totA) * 100 : 0;
+      rowsHtml.push(`<tr class="total-row">
+        <td>TOTAL MIDR (6 UOs)</td>
+        <td class="tabular">${fmtInt.format(totA)}</td>
+        <td class="tabular">${fmtInt.format(totB)}</td>
+        <td class="tabular">${fmtSigned(totB - totA)}</td>
+        <td class="tabular">${fmtInt.format(totE)}</td>
+        <td class="tabular">${fmtSigned(totE - totB)}</td>
+        <td class="tabular">${fmtSigned(totDelta)}</td>
+        <td class="tabular">${fmtPct.format(totPct)}%</td>
+      </tr>`);
+      tbodyUO.innerHTML = rowsHtml.join('');
+
+      // Irrigacao SF=607 3 momentos
+      const irr = data.filter(d => String(d.SF) === '607');
+      const regions = ['Centro-Oeste', 'Nacional', 'Nordeste'];
+      const regMap = {};
+      regions.forEach(r => regMap[r] = { a: 0, b: 0, e: 0 });
+      irr.forEach(r => {
+        regMap[r.Reg_Irrig].a += r.SumProposta__A_;
+        regMap[r.Reg_Irrig].b += r.SumRel__Setorial__B_;
+        regMap[r.Reg_Irrig].e += r.SumRel__Geral__E_;
+      });
+      const iTotA = regions.reduce((s, r) => s + regMap[r].a, 0);
+      const iTotB = regions.reduce((s, r) => s + regMap[r].b, 0);
+      const iTotE = regions.reduce((s, r) => s + regMap[r].e, 0);
+
+      // Update ADCT 3-moment cards
+      const ne = regMap['Nordeste'], co = regMap['Centro-Oeste'];
+      document.getElementById('cmp-ne-pct-a').textContent = `${fmtPct.format(ne.a / iTotA * 100)}%`;
+      document.getElementById('cmp-ne-val-a').textContent = fmtBRL.format(ne.a);
+      document.getElementById('cmp-ne-pct-b').textContent = `${fmtPct.format(ne.b / iTotB * 100)}%`;
+      document.getElementById('cmp-ne-val-b').textContent = fmtBRL.format(ne.b);
+      document.getElementById('cmp-ne-pct-e').textContent = `${fmtPct.format(ne.e / iTotE * 100)}%`;
+      document.getElementById('cmp-ne-val-e').textContent = fmtBRL.format(ne.e);
+
+      document.getElementById('cmp-co-pct-a').textContent = `${fmtPct.format(co.a / iTotA * 100)}%`;
+      document.getElementById('cmp-co-val-a').textContent = fmtBRL.format(co.a);
+      document.getElementById('cmp-co-pct-b').textContent = `${fmtPct.format(co.b / iTotB * 100)}%`;
+      document.getElementById('cmp-co-val-b').textContent = fmtBRL.format(co.b);
+      document.getElementById('cmp-co-pct-e').textContent = `${fmtPct.format(co.e / iTotE * 100)}%`;
+      document.getElementById('cmp-co-val-e').textContent = fmtBRL.format(co.e);
+
+      if (chartCmpIrrigPct) chartCmpIrrigPct.destroy();
+      chartCmpIrrigPct = new Chart(document.getElementById('chart-cmp-irrig-pct'), {
+        type: 'bar',
+        data: {
+          labels: regions,
+          datasets: [
+            { label: '% Proposta (A)', data: regions.map(r => regMap[r].a / iTotA * 100), backgroundColor: '#1351B4', borderRadius: 4 },
+            { label: '% Rel. Setorial (B)', data: regions.map(r => regMap[r].b / iTotB * 100), backgroundColor: '#0E7490', borderRadius: 4 },
+            { label: '% Rel. Geral (E)', data: regions.map(r => regMap[r].e / iTotE * 100), backgroundColor: '#0B3C6D', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12 } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${fmtPct.format(ctx.raw)}%` } }
+          },
+          scales: { y: { max: 85, ticks: { callback: v => `${v}%` } } }
+        }
+      });
+
+      if (chartCmpIrrigVal) chartCmpIrrigVal.destroy();
+      chartCmpIrrigVal = new Chart(document.getElementById('chart-cmp-irrig-val'), {
+        type: 'bar',
+        data: {
+          labels: regions,
+          datasets: [
+            { label: 'Proposta (A) R$ mi', data: regions.map(r => regMap[r].a / 1e6), backgroundColor: '#1351B4', borderRadius: 4 },
+            { label: 'Rel. Setorial (B) R$ mi', data: regions.map(r => regMap[r].b / 1e6), backgroundColor: '#0E7490', borderRadius: 4 },
+            { label: 'Rel. Geral (E) R$ mi', data: regions.map(r => regMap[r].e / 1e6), backgroundColor: '#0B3C6D', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12 } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: R$ ${fmtPct.format(ctx.raw)} mi` } }
+          },
+          scales: { y: { ticks: { callback: v => `R$ ${fmtInt.format(v)} mi` } } }
+        }
+      });
+
+      const tbodyIrr = document.getElementById('tbody-cmp-irrig');
+      const irrRowsHtml = regions.map(r => {
+        const { a, b, e } = regMap[r];
+        const cls = v => v > 0 ? 'color:var(--delta-pos);font-weight:600;' : (v < 0 ? 'color:var(--delta-neg);font-weight:600;' : 'color:var(--text-muted);');
+        return `<tr>
+          <td><strong>${r}</strong></td>
+          <td class="tabular">${fmtInt.format(a)}</td>
+          <td class="tabular">${fmtPct.format(a / iTotA * 100)}%</td>
+          <td class="tabular">${fmtInt.format(b)}</td>
+          <td class="tabular">${fmtPct.format(b / iTotB * 100)}%</td>
+          <td class="tabular"><strong>${fmtInt.format(e)}</strong></td>
+          <td class="tabular"><strong>${fmtPct.format(e / iTotE * 100)}%</strong></td>
+          <td class="tabular" style="${cls(b - a)}">${fmtSigned(b - a)}</td>
+          <td class="tabular" style="${cls(e - b)}">${fmtSigned(e - b)}</td>
+          <td class="tabular" style="${cls(e - a)}">${fmtSigned(e - a)}</td>
+        </tr>`;
+      });
+      irrRowsHtml.push(`<tr class="total-row">
+        <td>TOTAL IRRIGAÇÃO (SF = 607)</td>
+        <td class="tabular">${fmtInt.format(iTotA)}</td>
+        <td class="tabular">100,00%</td>
+        <td class="tabular">${fmtInt.format(iTotB)}</td>
+        <td class="tabular">100,00%</td>
+        <td class="tabular">${fmtInt.format(iTotE)}</td>
+        <td class="tabular">100,00%</td>
+        <td class="tabular">${fmtSigned(iTotB - iTotA)}</td>
+        <td class="tabular">${fmtSigned(iTotE - iTotB)}</td>
+        <td class="tabular">${fmtSigned(iTotE - iTotA)}</td>
+      </tr>`);
+      tbodyIrr.innerHTML = irrRowsHtml.join('');
+    }
+
     // Boot
     initFilters();
     const initialHash = window.location.hash.replace('#', '');
-    if (['setorial', 'geral', 'irrigacao-setorial', 'irrigacao-geral'].includes(initialHash)) {
+    if (['setorial', 'geral', 'irrigacao-setorial', 'irrigacao-geral', 'comparativo'].includes(initialHash)) {
       switchView(initialHash);
     } else if (initialHash === 'irrigacao') {
       switchView('irrigacao-setorial');
@@ -17578,7 +18010,7 @@
     }
     window.addEventListener('hashchange', () => {
       const h = window.location.hash.replace('#', '');
-      if (['setorial', 'geral', 'irrigacao-setorial', 'irrigacao-geral'].includes(h)) switchView(h);
+      if (['setorial', 'geral', 'irrigacao-setorial', 'irrigacao-geral', 'comparativo'].includes(h)) switchView(h);
     });
   </script>
 </body>
