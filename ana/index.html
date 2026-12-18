@@ -842,6 +842,9 @@
         <a class="info-link" href="../infografico.html">
           🧩 Infográfico ↗
         </a>
+        <a class="info-link" href="../dados_ana_completo_ploa2027.csv" download="dados_ana_completo_ploa2027.csv" title="Baixar base detalhada completa da ANA (58 linhas em CSV)">
+          ⬇ Dados Completos (CSV)
+        </a>
       </nav>
     </div>
   </header>
@@ -966,9 +969,37 @@
       <div class="audit-banner">
         <span>
           <strong>UO 53210 — ANA · Comparativo dos 3 Momentos Orçamentários:</strong>
-          Evolução por Programa entre <strong>Proposta PLOA 2027 (A)</strong>, <strong>Relatório Setorial (B)</strong> e <strong>Relatório Geral (E)</strong>.
+          Evolução por Programa/Ação/Subtítulo entre <strong>Proposta PLOA 2027 (A)</strong>, <strong>Relatório Setorial (B)</strong> e <strong>Relatório Geral (E)</strong>.
         </span>
-        <span class="mono">A: R$ 638,40 mi → B: R$ 639,36 mi → E: R$ 639,36 mi</span>
+        <span class="mono">
+          <a href="../dados_ana_completo_ploa2027.csv" download="dados_ana_completo_ploa2027.csv" style="color:var(--brand-secondary);font-weight:700;text-decoration:none;">⬇ Baixar Base Completa (58 linhas CSV)</a>
+        </span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label">Resultado Primário (RP)</span>
+          <div class="rp-pills" id="cmp-rp-pills"></div>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="cmp-filter-prog">Programa Orçamentário</label>
+          <select id="cmp-filter-prog" class="select-input">
+            <option value="ALL">Todos os Programas</option>
+          </select>
+        </div>
+
+        <div class="filter-group search-wrap">
+          <label class="filter-label" for="cmp-filter-search">Buscar Ação ou Subtítulo</label>
+          <input id="cmp-filter-search" type="text" class="search-input" placeholder="Ex.: 20VR, 214T, Saneamento, Barragens..." />
+          <button id="cmp-clear-search" class="search-clear" title="Limpar busca">×</button>
+        </div>
+
+        <div class="filter-actions">
+          <span id="cmp-count" class="count-badge tabular">33 registros</span>
+          <button id="cmp-btn-clear" class="btn-secondary" disabled>Limpar Filtros</button>
+          <button id="cmp-btn-export" class="btn-primary">⬇ Exportar Filtrado</button>
+        </div>
       </div>
 
       <div class="kpi-grid">
@@ -999,8 +1030,9 @@
           <div class="card-header">
             <div>
               <div class="card-title">Evolução por Programa nos 3 Momentos (R$ mi)</div>
-              <div class="card-sub">Comparativo Proposta (A) × Rel. Setorial (B) × Rel. Geral (E)</div>
+              <div class="card-sub">Clique em uma barra para filtrar a matriz por Programa</div>
             </div>
+            <span id="cmp-chart-filter-badge" class="badge badge-neutral" style="display:none;">Filtro gráfico ativo</span>
           </div>
           <div class="chart-box" style="height: 340px;">
             <canvas id="chart-cmp-prog"></canvas>
@@ -1010,8 +1042,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">Trajetória Global da ANA — UO 53210 (3 Momentos)</div>
-              <div class="card-sub">Totais consolidados (R$ mi) nos 3 estágios legislativos</div>
+              <div class="card-title">Trajetória Global do Recorte — UO 53210 (3 Momentos)</div>
+              <div class="card-sub">Totais filtrados (R$ mi) nos 3 estágios legislativos</div>
             </div>
           </div>
           <div class="chart-box" style="height: 340px;">
@@ -1023,22 +1055,28 @@
       <div class="card">
         <div class="matrix-toolbar">
           <div>
-            <div class="card-title">Quadro Numérico Comparativo por Programa — UO 53210 (3 Momentos)</div>
-            <div class="card-sub">Valores em R$ 1,00 · Setorial (B - A), Relatoria Geral (E - B) e Acumulado (E - A)</div>
+            <div class="card-title">Detalhamento Hierárquico Comparativo — UO 53210 (3 Momentos)</div>
+            <div class="card-sub">Estrutura: Programa &gt; Ação &gt; Subtítulo &gt; RP (Valores em R$ 1,00)</div>
+          </div>
+          <div class="matrix-controls">
+            <button class="btn-xs" onclick="expandAllCmp(3)">+ Expandir Tudo</button>
+            <button class="btn-xs" onclick="expandAllCmp(2)">Nível Subtítulos</button>
+            <button class="btn-xs" onclick="expandAllCmp(1)">Nível Ações</button>
+            <button class="btn-xs" onclick="expandAllCmp(0)">− Recolher Tudo</button>
           </div>
         </div>
         <div class="table-scroll">
           <table class="matrix">
             <thead>
               <tr>
-                <th>Programa Orçamentário</th>
+                <th>Discriminação (Programa / Ação / Subtítulo / RP)</th>
                 <th>Proposta (A)</th>
                 <th>Rel. Setorial (B)</th>
-                <th>Δ Setorial (B-A)</th>
+                <th>Δ (B - A)</th>
                 <th>Rel. Geral (E)</th>
-                <th>Δ Geral (E-B)</th>
-                <th>Δ Total (E-A)</th>
-                <th>% Δ (E/A)</th>
+                <th>Δ (E - B)</th>
+                <th>Δ Total (E - A)</th>
+                <th>% Δ</th>
               </tr>
             </thead>
             <tbody id="tbody-cmp-prog"></tbody>
@@ -2668,29 +2706,253 @@
     }
 
 
+    const cmpState = {
+      selectedRPs: new Set(),
+      selectedProg: 'ALL',
+      search: '',
+      expanded: new Set(),
+      initialized: false
+    };
+
     let chartCmpProg = null;
     let chartCmpTotal = null;
 
-    function renderComparativo() {
+    function initComparativoFilters() {
+      if (cmpState.initialized) return;
+      cmpState.initialized = true;
       const data = RAW_ANA_GERAL;
-      const totA = data.reduce((s, r) => s + r.SumProposta__A_, 0);
-      const totB = data.reduce((s, r) => s + r.SumRel__Setorial__E_, 0);
-      const totE = data.reduce((s, r) => s + r.SumRel__Geral__E_, 0);
+      const allRPs = [...new Set(data.map(d => d.RP))].sort((a, b) => a - b);
+      const allProgs = [...new Set(data.map(d => d.Programa))].sort();
+
+      const rpContainer = document.getElementById('cmp-rp-pills');
+      rpContainer.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.className = 'pill-btn active';
+      allBtn.textContent = 'Todos';
+      allBtn.onclick = () => { cmpState.selectedRPs.clear(); renderComparativo(); };
+      rpContainer.appendChild(allBtn);
+
+      allRPs.forEach(rp => {
+        const btn = document.createElement('button');
+        btn.className = 'pill-btn';
+        btn.dataset.rp = rp;
+        btn.textContent = `RP ${rp}`;
+        btn.onclick = () => {
+          if (cmpState.selectedRPs.has(rp)) cmpState.selectedRPs.delete(rp);
+          else cmpState.selectedRPs.add(rp);
+          renderComparativo();
+        };
+        rpContainer.appendChild(btn);
+      });
+
+      const progSelect = document.getElementById('cmp-filter-prog');
+      progSelect.innerHTML = `<option value="ALL">Todos os Programas (${allProgs.length})</option>`;
+      allProgs.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = p;
+        progSelect.appendChild(opt);
+      });
+      progSelect.addEventListener('change', e => {
+        cmpState.selectedProg = e.target.value;
+        renderComparativo();
+      });
+
+      let timer;
+      const searchInput = document.getElementById('cmp-filter-search');
+      const clearBtn = document.getElementById('cmp-clear-search');
+      searchInput.addEventListener('input', e => {
+        clearTimeout(timer);
+        clearBtn.classList.toggle('visible', e.target.value.length > 0);
+        timer = setTimeout(() => {
+          cmpState.search = e.target.value.trim().toLowerCase();
+          renderComparativo();
+        }, 150);
+      });
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        cmpState.search = '';
+        clearBtn.classList.remove('visible');
+        renderComparativo();
+      });
+
+      document.getElementById('cmp-btn-clear').addEventListener('click', () => {
+        cmpState.selectedRPs.clear();
+        cmpState.selectedProg = 'ALL';
+        cmpState.search = '';
+        progSelect.value = 'ALL';
+        searchInput.value = '';
+        clearBtn.classList.remove('visible');
+        renderComparativo();
+      });
+
+      document.getElementById('cmp-btn-export').addEventListener('click', () => {
+        const rows = getCmpFilteredRows();
+        if (!rows.length) return;
+        const cols = ['UO', 'Programa', 'Funcional/Programática', 'SF', 'ESF', 'RP', 'Acao_Desc', 'Subt_Desc', 'SumProposta__A_', 'SumRel__Setorial__E_', 'SumRel__Geral__E_'];
+        const lines = rows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(';'));
+        const csv = '\uFEFF' + [cols.join(';'), ...lines].join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ana_53210_comparativo_3_momentos_filtrado.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    function getCmpFilteredRows() {
+      return RAW_ANA_GERAL.filter(d => {
+        if (cmpState.selectedRPs.size > 0 && !cmpState.selectedRPs.has(d.RP)) return false;
+        if (cmpState.selectedProg !== 'ALL' && d.Programa !== cmpState.selectedProg) return false;
+        if (cmpState.search) {
+          const hay = `${d.Programa} ${d.Acao_Desc} ${d.Subt_Desc} ${d['Funcional/Programática']}`.toLowerCase();
+          if (!hay.includes(cmpState.search)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderComparativoMatrix(rows) {
+      const tbody = document.getElementById('tbody-cmp-prog');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">Nenhum registro encontrado para os filtros selecionados.</div></td></tr>`;
+        return;
+      }
+
+      const tree = {};
+      rows.forEach(r => {
+        const k0 = r.Programa, k1 = r.Acao_Desc, k2 = r.Subt_Desc, k3 = `RP ${r.RP}`;
+        const a = r.SumProposta__A_, b = r.SumRel__Setorial__E_, e = r.SumRel__Geral__E_;
+
+        if (!tree[k0]) tree[k0] = { a: 0, b: 0, e: 0, children: {} };
+        tree[k0].a += a; tree[k0].b += b; tree[k0].e += e;
+
+        const n1 = tree[k0].children;
+        if (!n1[k1]) n1[k1] = { a: 0, b: 0, e: 0, children: {} };
+        n1[k1].a += a; n1[k1].b += b; n1[k1].e += e;
+
+        const n2 = n1[k1].children;
+        if (!n2[k2]) n2[k2] = { a: 0, b: 0, e: 0, children: {} };
+        n2[k2].a += a; n2[k2].b += b; n2[k2].e += e;
+
+        const n3 = n2[k2].children;
+        if (!n3[k3]) n3[k3] = { a: 0, b: 0, e: 0 };
+        n3[k3].a += a; n3[k3].b += b; n3[k3].e += e;
+      });
+
+      const autoExpand = cmpState.search.length > 0;
+      const html = [];
+      let gA = 0, gB = 0, gE = 0;
+      const lvlLabels = ['Prog', 'Ação', 'Subt', 'RP'];
+      const cls = v => v > 0 ? 'color:var(--delta-pos);font-weight:600;' : (v < 0 ? 'color:var(--delta-neg);font-weight:600;' : 'color:var(--text-muted);');
+
+      function renderNode(label, node, depth, path) {
+        const hasChildren = node.children && Object.keys(node.children).length > 0;
+        const isOpen = autoExpand || cmpState.expanded.has(path);
+        const dBA = node.b - node.a, dEB = node.e - node.b, dEA = node.e - node.a;
+        const pct = node.a !== 0 ? (dEA / node.a) * 100 : (node.e > 0 ? 100 : 0);
+
+        html.push(`<tr class="lvl-${depth}">
+          <td>
+            <div class="tree-cell" style="padding-left:${depth * 18}px;">
+              ${hasChildren
+                ? `<button class="chev-btn" onclick="toggleCmpNode('${encodeURIComponent(path)}')">${isOpen ? '▼' : '▶'}</button>`
+                : `<span class="chev-spacer"></span>`}
+              <span class="lvl-tag t${depth}">${lvlLabels[depth]}</span>
+              <span>${highlightText(label, cmpState.search)}</span>
+            </div>
+          </td>
+          <td class="tabular">${fmtInt.format(node.a)}</td>
+          <td class="tabular">${fmtInt.format(node.b)}</td>
+          <td class="tabular" style="${cls(dBA)}">${fmtSigned(dBA)}</td>
+          <td class="tabular"><strong>${fmtInt.format(node.e)}</strong></td>
+          <td class="tabular" style="${cls(dEB)}">${fmtSigned(dEB)}</td>
+          <td class="tabular" style="${cls(dEA)}">${fmtSigned(dEA)}</td>
+          <td class="tabular" style="${cls(dEA)}">${fmtPct.format(pct)}%</td>
+        </tr>`);
+
+        if (hasChildren && isOpen) {
+          Object.keys(node.children).sort().forEach(ck => {
+            renderNode(ck, node.children[ck], depth + 1, `${path}||${ck}`);
+          });
+        }
+      }
+
+      Object.keys(tree).sort().forEach(k0 => {
+        gA += tree[k0].a; gB += tree[k0].b; gE += tree[k0].e;
+        renderNode(k0, tree[k0], 0, k0);
+      });
+
+      const gEA = gE - gA;
+      const gPct = gA !== 0 ? (gEA / gA) * 100 : 0;
+      html.push(`<tr class="total-row">
+        <td>TOTAL FILTRADO (UO 53210 — ANA)</td>
+        <td class="tabular">${fmtInt.format(gA)}</td>
+        <td class="tabular">${fmtInt.format(gB)}</td>
+        <td class="tabular">${fmtSigned(gB - gA)}</td>
+        <td class="tabular">${fmtInt.format(gE)}</td>
+        <td class="tabular">${fmtSigned(gE - gB)}</td>
+        <td class="tabular">${fmtSigned(gEA)}</td>
+        <td class="tabular">${fmtPct.format(gPct)}%</td>
+      </tr>`);
+      tbody.innerHTML = html.join('');
+    }
+
+    function toggleCmpNode(encodedPath) {
+      const p = decodeURIComponent(encodedPath);
+      if (cmpState.expanded.has(p)) cmpState.expanded.delete(p);
+      else cmpState.expanded.add(p);
+      renderComparativoMatrix(getCmpFilteredRows());
+    }
+
+    function expandAllCmp(maxDepth) {
+      cmpState.expanded.clear();
+      if (maxDepth > 0) {
+        getCmpFilteredRows().forEach(r => {
+          const p0 = r.Programa;
+          const p1 = `${p0}||${r.Acao_Desc}`;
+          const p2 = `${p1}||${r.Subt_Desc}`;
+          if (maxDepth >= 1) cmpState.expanded.add(p0);
+          if (maxDepth >= 2) cmpState.expanded.add(p1);
+          if (maxDepth >= 3) cmpState.expanded.add(p2);
+        });
+      }
+      renderComparativoMatrix(getCmpFilteredRows());
+    }
+
+    function renderComparativo() {
+      initComparativoFilters();
+
+      document.querySelectorAll('#cmp-rp-pills .pill-btn').forEach(p => {
+        p.classList.toggle('active', !p.dataset.rp ? cmpState.selectedRPs.size === 0 : cmpState.selectedRPs.has(Number(p.dataset.rp)));
+      });
+      const hasFilter = cmpState.selectedRPs.size > 0 || cmpState.selectedProg !== 'ALL' || cmpState.search !== '';
+      document.getElementById('cmp-btn-clear').disabled = !hasFilter;
+      document.getElementById('cmp-chart-filter-badge').style.display = cmpState.selectedProg !== 'ALL' ? 'inline-flex' : 'none';
+
+      const rows = getCmpFilteredRows();
+      document.getElementById('cmp-count').textContent = `${rows.length} de ${RAW_ANA_GERAL.length} registros`;
+
+      const totA = rows.reduce((s, r) => s + r.SumProposta__A_, 0);
+      const totB = rows.reduce((s, r) => s + r.SumRel__Setorial__E_, 0);
+      const totE = rows.reduce((s, r) => s + r.SumRel__Geral__E_, 0);
       const totDelta = totE - totA;
       const pctDelta = totA ? (totDelta / totA) * 100 : 0;
 
       document.getElementById('cmp-kpi-a').textContent = fmtCompact(totA);
       document.getElementById('cmp-kpi-a-exact').textContent = fmtBRL.format(totA);
       document.getElementById('cmp-kpi-b').textContent = fmtCompact(totB);
-      document.getElementById('cmp-kpi-b-exact').textContent = `${fmtBRL.format(totB)} (+${fmtCompact(totB - totA)} vs A)`;
+      document.getElementById('cmp-kpi-b-exact').textContent = `${fmtBRL.format(totB)} (${fmtSigned(totB - totA)} vs A)`;
       document.getElementById('cmp-kpi-e').textContent = fmtCompact(totE);
-      document.getElementById('cmp-kpi-e-exact').textContent = `${fmtBRL.format(totE)} (Δ Geral vs B: R$ 0)`;
-      document.getElementById('cmp-kpi-delta').textContent = '+' + fmtCompact(totDelta);
+      document.getElementById('cmp-kpi-e-exact').textContent = `${fmtBRL.format(totE)} (${fmtSigned(totE - totB)} vs B)`;
+      document.getElementById('cmp-kpi-delta').textContent = (totDelta >= 0 ? '+' : '') + fmtCompact(totDelta);
       document.getElementById('cmp-kpi-delta-sub').innerHTML =
-        `${fmtBRL.format(totDelta)} <span class="badge badge-pos">+${fmtPct.format(pctDelta)}%</span>`;
+        `${fmtBRL.format(totDelta)} <span class="badge ${totDelta >= 0 ? 'badge-pos' : 'badge-neg'}">${totDelta >= 0 ? '+' : ''}${fmtPct.format(pctDelta)}%</span>`;
 
       const byProg = {};
-      data.forEach(r => {
+      rows.forEach(r => {
         if (!byProg[r.Programa]) byProg[r.Programa] = { a: 0, b: 0, e: 0 };
         byProg[r.Programa].a += r.SumProposta__A_;
         byProg[r.Programa].b += r.SumRel__Setorial__E_;
@@ -2714,6 +2976,14 @@
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const clicked = progKeys[elements[0].index];
+              cmpState.selectedProg = cmpState.selectedProg === clicked ? 'ALL' : clicked;
+              document.getElementById('cmp-filter-prog').value = cmpState.selectedProg;
+              renderComparativo();
+            }
+          },
           plugins: {
             legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
             tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: R$ ${fmtPct.format(ctx.raw)} mi` } }
@@ -2751,34 +3021,7 @@
         }
       });
 
-      const tbody = document.getElementById('tbody-cmp-prog');
-      const rowsHtml = progKeys.map(k => {
-        const { a, b, e } = byProg[k];
-        const dBA = b - a, dEB = e - b, dEA = e - a;
-        const pct = a ? (dEA / a) * 100 : 0;
-        const cls = v => v > 0 ? 'color:var(--delta-pos);font-weight:600;' : (v < 0 ? 'color:var(--delta-neg);font-weight:600;' : 'color:var(--text-muted);');
-        return `<tr>
-          <td><strong>${escapeHtml(k)}</strong></td>
-          <td class="tabular">${fmtInt.format(a)}</td>
-          <td class="tabular">${fmtInt.format(b)}</td>
-          <td class="tabular" style="${cls(dBA)}">${fmtSigned(dBA)}</td>
-          <td class="tabular"><strong>${fmtInt.format(e)}</strong></td>
-          <td class="tabular" style="${cls(dEB)}">${fmtSigned(dEB)}</td>
-          <td class="tabular" style="${cls(dEA)}">${fmtSigned(dEA)}</td>
-          <td class="tabular" style="${cls(dEA)}">${fmtPct.format(pct)}%</td>
-        </tr>`;
-      });
-      rowsHtml.push(`<tr class="total-row">
-        <td>TOTAL GERAL (UO 53210 — ANA)</td>
-        <td class="tabular">${fmtInt.format(totA)}</td>
-        <td class="tabular">${fmtInt.format(totB)}</td>
-        <td class="tabular">${fmtSigned(totB - totA)}</td>
-        <td class="tabular">${fmtInt.format(totE)}</td>
-        <td class="tabular">${fmtSigned(totE - totB)}</td>
-        <td class="tabular">${fmtSigned(totDelta)}</td>
-        <td class="tabular">${fmtPct.format(pctDelta)}%</td>
-      </tr>`);
-      tbody.innerHTML = rowsHtml.join('');
+      renderComparativoMatrix(rows);
     }
 
     initListeners();
