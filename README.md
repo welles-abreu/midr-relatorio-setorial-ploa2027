@@ -6,9 +6,9 @@ Consolidação, auditoria e visualização interativa dos dados do **Relatório 
 
 - **`index.html`** — Painel web interativo (**Processo Legislativo Orçamentário 2027 — MIDR**) com quatro telas:
   1. **Relatório Setorial**: base Power BI auditada (279 registros, 6 UOs, total `R$ 8.850.697.871`), filtros por RP, Unidade/Secretaria e busca textual, KPIs executivos, gráficos comparativos e matriz hierárquica expansível.
-  2. **Relatório Geral**: extração integral do Relatório Final Consolidado (324 registros agregados / 563 linhas originais, 7 UOs incluindo `53210 - ANA`, total `R$ 12.843.329.265`), aplicando as mesmas regras visuais e analíticas.
+  2. **Relatório Geral**: extração integral do Relatório Final Consolidado (326 registros agregados / 563 linhas originais, 7 UOs incluindo `53210 - ANA`, total `R$ 12.843.329.265`), aplicando as mesmas regras visuais e analíticas.
   3. **Irrigação Setorial**: recorte na subfunção `SF = 607` do Relatório Setorial (`R$ 101.524.745`), verificação dos mínimos constitucionais (ADCT Art. 42: 50% Nordeste e 20% Centro-Oeste), gráficos regionais e matriz expansível.
-  4. **Irrigação Geral**: recorte na subfunção `SF = 607` do Relatório Geral (`R$ 96.763.863`), verificação dos mínimos constitucionais (ADCT Art. 42), gráficos regionais e matriz expansível.
+  4. **Irrigação Geral**: recorte na subfunção `SF = 607` do Relatório Geral (`R$ 95.963.833`), verificação dos mínimos constitucionais (ADCT Art. 42), gráficos regionais e matriz expansível.
 - **`infografico.html`** — Infográfico visual transparente do processo ponta a ponta e da atuação de cada agente.
 - **`tutorial.html`** — Vídeo tutorial narrado em português para iniciantes explicando as 2 telas do painel e o infográfico (`audio_cap1.wav` a `audio_cap4.wav`).
 - **`AGENTS.md`** — Documentação completa da arquitetura multiagente, reconciliação numérica (PDF vs. Power BI) e reprodutibilidade.
